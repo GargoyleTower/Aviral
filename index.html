@@ -14,22 +14,22 @@
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Tailwind Palette Configuration: Midnight Navy & Muted Blue -->
+  <!-- Tailwind Palette Configuration: Deep Plum-Indigo, Royal Purple, Soft Lavender & Pale Lilac -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            midnight: '#080E1A',
-            navySurface: '#0D1526',
-            navyElevated: '#121D33',
-            navyBorder: '#1E2D4A',
-            navyBorderLight: '#2B4066',
-            mutedBlue: '#4A70A8',
-            mutedBlueLight: '#7A9FD4',
-            iceText: '#F1F5F9',
-            slateSoft: '#94A3B8',
-            slateDim: '#64748B',
+            midnight: '#0E0B1D',
+            navySurface: '#2A1E4D',
+            navyElevated: '#2A1E4D',
+            navyBorder: '#3A3A52',
+            navyBorderLight: '#5A3B8C',
+            mutedBlue: '#5A3B8C',
+            mutedBlueLight: '#8B7CC7',
+            iceText: '#C9C2E3',
+            slateSoft: '#C9C2E3',
+            slateDim: '#8B7CC7',
           },
           fontFamily: {
             serif: ['Newsreader', 'Georgia', 'serif'],
@@ -42,10 +42,10 @@
   </script>
 
   <style>
-    /* Midnight Navy Foundation & Subtle Ambient Gradient */
+    /* Deep Plum-Indigo Foundation & Subtle Ambient Gradient */
     html, body {
-      background-color: #080E1A;
-      color: #F1F5F9;
+      background-color: #0E0B1D;
+      color: #C9C2E3;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -57,14 +57,14 @@
 
     .ambient-navy-bg {
       background:
-        radial-gradient(circle at 18% 12%, rgba(74, 112, 168, 0.11) 0%, transparent 45%),
-        radial-gradient(circle at 82% 65%, rgba(43, 64, 102, 0.12) 0%, transparent 50%),
-        #080E1A;
+        radial-gradient(circle at 18% 12%, rgba(90, 59, 140, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 82% 65%, rgba(42, 30, 77, 0.35) 0%, transparent 52%),
+        #0E0B1D;
     }
 
     /* Cinematic Opening Curtain Transition */
     #opening-curtain {
-      background: radial-gradient(circle at 50% 45%, #0F1A2E 0%, #060B14 100%);
+      background: radial-gradient(circle at 50% 45%, #2A1E4D 0%, #0E0B1D 100%);
       transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
     }
 
@@ -93,7 +93,7 @@
       height: 440px;
       border-radius: 9999px;
       pointer-events: none;
-      background: radial-gradient(circle, rgba(122, 159, 212, 0.065) 0%, rgba(74, 112, 168, 0.02) 40%, transparent 70%);
+      background: radial-gradient(circle, rgba(139, 124, 199, 0.12) 0%, rgba(90, 59, 140, 0.05) 42%, transparent 70%);
       transform: translate(-50%, -50%);
       z-index: 1;
       transition: opacity 0.4s ease;
@@ -105,7 +105,7 @@
       appearance: none;
       width: 100%;
       height: 4px;
-      background: #1E2D4A;
+      background: #3A3A52;
       border-radius: 9999px;
       outline: none;
     }
@@ -116,23 +116,23 @@
       width: 15px;
       height: 15px;
       border-radius: 9999px;
-      background: #7A9FD4;
-      border: 2px solid #080E1A;
+      background: #8B7CC7;
+      border: 2px solid #0E0B1D;
       cursor: pointer;
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
     input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.15);
-      background: #9CC0F2;
+      background: #C9C2E3;
     }
 
     input[type="range"]::-moz-range-thumb {
       width: 15px;
       height: 15px;
       border-radius: 9999px;
-      background: #7A9FD4;
-      border: 2px solid #080E1A;
+      background: #8B7CC7;
+      border: 2px solid #0E0B1D;
       cursor: pointer;
     }
 
@@ -156,7 +156,7 @@
     }
   </style>
 </head>
-<body class="ambient-navy-bg text-iceText curtain-locked selection:bg-mutedBlue/30 selection:text-white">
+<body class="ambient-navy-bg text-iceText curtain-locked selection:bg-mutedBlue/50 selection:text-iceText">
 
   <!-- Subtle Cursor Ambient Glow (Desktop) -->
   <div id="cursor-glow" class="hidden md:block opacity-0" aria-hidden="true"></div>
@@ -164,23 +164,23 @@
   <!-- ==================== 1. CINEMATIC OPENING SCREEN ==================== -->
   <div id="opening-curtain" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center">
     <div class="max-w-xl mx-auto">
-      <p class="font-mono text-xs uppercase tracking-[0.28em] text-mutedBlueLight/80 mb-5">
-        Academic Portfolio &middot; Mathematics, Physics &amp; Space
+      <p class="font-mono text-xs uppercase tracking-[0.28em] text-mutedBlueLight mb-5">
+        Mathematics &bull; Physics &bull; Astrophysics
       </p>
       <h1 class="font-serif text-5xl sm:text-7xl font-normal tracking-tight text-iceText mb-4">
         Aviral Mishra
       </h1>
-      <p class="text-sm sm:text-base text-slateSoft max-w-md mx-auto leading-relaxed mb-10">
+      <p class="text-sm sm:text-base text-iceText/85 max-w-md mx-auto leading-relaxed mb-10">
         Exploring mathematical structures, physical laws, and computational visualisation toward Aerospace Engineering and Astrophysics.
       </p>
       <button id="open-portfolio-btn" type="button"
-              class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-navyElevated border border-navyBorderLight text-iceText font-mono text-xs uppercase tracking-widest hover:bg-mutedBlue/20 hover:border-mutedBlueLight transition-all duration-300 shadow-lg shadow-black/30 focus:outline-none focus:ring-2 focus:ring-mutedBlueLight">
+              class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-navySurface border border-mutedBlueLight text-iceText font-mono text-xs uppercase tracking-widest hover:bg-mutedBlue hover:border-iceText transition-all duration-300 shadow-lg shadow-midnight/60 focus:outline-none focus:ring-2 focus:ring-mutedBlueLight">
         <span>Open Portfolio</span>
         <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
       </button>
     </div>
 
-    <div class="absolute bottom-8 font-mono text-[11px] text-slateDim tracking-wider">
+    <div class="absolute bottom-8 font-mono text-[11px] text-mutedBlueLight tracking-wider">
       ORCID 0009-0007-6643-6658 &middot; github.com/gargoyletower
     </div>
   </div>
@@ -189,17 +189,17 @@
   <div id="main-shell" class="relative z-10">
 
     <!-- ==================== STICKY HEADER NAVIGATION ==================== -->
-    <header class="sticky top-0 z-40 bg-midnight/85 backdrop-blur-md border-b border-navyBorder/80">
+    <header class="sticky top-0 z-40 bg-midnight/90 backdrop-blur-md border-b border-navyBorder">
       <nav class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Primary Navigation">
-        <a href="#home" class="flex items-center gap-3 text-iceText hover:text-white transition">
-          <span class="w-8 h-8 rounded-lg bg-navySurface border border-navyBorderLight flex items-center justify-center font-serif text-base text-mutedBlueLight">
+        <a href="#home" class="flex items-center gap-3 text-iceText hover:opacity-90 transition">
+          <span class="w-8 h-8 rounded-lg bg-navySurface border border-mutedBlueLight flex items-center justify-center font-serif text-base text-iceText">
             A
           </span>
           <span class="font-serif text-lg tracking-tight">Aviral Mishra</span>
         </a>
 
         <!-- Desktop Links -->
-        <div class="hidden md:flex items-center gap-7 font-mono text-xs text-slateSoft">
+        <div class="hidden md:flex items-center gap-7 font-mono text-xs text-iceText/80">
           <a href="#about" class="hover:text-mutedBlueLight transition">About</a>
           <a href="#math-lab" class="hover:text-mutedBlueLight transition">Mathematics Lab</a>
           <a href="#physics-space" class="hover:text-mutedBlueLight transition">Physics &amp; Space</a>
@@ -216,7 +216,7 @@
       </nav>
 
       <!-- Mobile Dropdown -->
-      <div id="mobile-menu" class="hidden md:hidden bg-navySurface border-b border-navyBorder px-6 py-4 space-y-3 font-mono text-xs text-slateSoft">
+      <div id="mobile-menu" class="hidden md:hidden bg-navySurface border-b border-navyBorder px-6 py-4 space-y-3 font-mono text-xs text-iceText/85">
         <a href="#about" class="mobile-link block py-1 hover:text-mutedBlueLight">01. About &amp; Aspiration</a>
         <a href="#math-lab" class="mobile-link block py-1 hover:text-mutedBlueLight">02. Interactive Mathematics Lab</a>
         <a href="#physics-space" class="mobile-link block py-1 hover:text-mutedBlueLight">03. Physics &amp; Space Simulations</a>
@@ -229,27 +229,27 @@
     <main class="max-w-5xl mx-auto px-6">
 
       <!-- ==================== 2. HERO / INTRODUCTION ==================== -->
-      <section id="home" class="pt-16 pb-20 sm:pt-24 sm:pb-24 border-b border-navyBorder/80">
+      <section id="home" class="pt-16 pb-20 sm:pt-24 sm:pb-24 border-b border-navyBorder">
         <div class="max-w-3xl">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-navySurface border border-navyBorder text-xs font-mono text-mutedBlueLight mb-6">
             <span class="w-1.5 h-1.5 rounded-full bg-mutedBlueLight"></span>
-            <span>Mathematics &middot; Physics &middot; Astrophysics</span>
+            <span>Mathematics &bull; Physics &bull; Astrophysics</span>
           </div>
 
           <h2 class="font-serif text-4xl sm:text-6xl font-normal tracking-tight text-iceText leading-[1.12] mb-6">
             Aviral Mishra
           </h2>
 
-          <p class="text-lg sm:text-xl text-slateSoft leading-relaxed mb-6 font-light">
-            Student, independent researcher, and scientific programmer dedicated to <span class="text-iceText font-normal">Mathematics</span>, <span class="text-iceText font-normal">Physics</span>, and <span class="text-iceText font-normal">Astrophysics</span>—working toward becoming an <span class="text-mutedBlueLight font-normal">Aerospace Engineer</span> and eventually pursuing <span class="text-mutedBlueLight font-normal">Astrophysics</span>.
+          <p class="text-lg sm:text-xl text-iceText/85 leading-relaxed mb-6 font-light">
+            Student, independent researcher, and scientific programmer dedicated to <span class="text-iceText font-medium">Mathematics</span>, <span class="text-iceText font-medium">Physics</span>, and <span class="text-iceText font-medium">Astrophysics</span>—working toward becoming an <span class="text-mutedBlueLight font-medium">Aerospace Engineer</span> and eventually pursuing <span class="text-mutedBlueLight font-medium">Astrophysics</span>.
           </p>
 
-          <p class="text-sm sm:text-base text-slateSoft/90 leading-relaxed mb-10 max-w-2xl">
+          <p class="text-sm sm:text-base text-iceText/75 leading-relaxed mb-10 max-w-2xl">
             From classical mechanics and orbital dynamics to quantum wave equations and Manim visualisations, I use mathematics and computation as tools to understand how physical systems behave across scales.
           </p>
 
           <!-- Original Inspirational Quote -->
-          <blockquote class="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-navySurface to-navyElevated/60 border border-navyBorderLight/70 mb-10">
+          <blockquote class="p-6 sm:p-7 rounded-2xl bg-navySurface/90 border border-mutedBlueLight/50 mb-10">
             <p class="font-serif italic text-lg sm:text-xl text-iceText leading-relaxed mb-3">
               &ldquo;Curiosity is the first trajectory; mathematics is the guidance system that turns wonder at the night sky into understanding.&rdquo;
             </p>
@@ -261,15 +261,15 @@
           <!-- Primary Quick Actions -->
           <div class="flex flex-wrap items-center gap-4">
             <a href="#math-lab"
-               class="px-5 py-2.5 rounded-xl bg-mutedBlue text-white font-mono text-xs tracking-wide hover:bg-mutedBlueLight hover:text-midnight transition">
+               class="px-5 py-2.5 rounded-xl bg-mutedBlueLight text-midnight font-mono text-xs font-medium tracking-wide hover:bg-iceText transition">
               Explore Mathematics Lab &darr;
             </a>
             <a href="#physics-space"
-               class="px-5 py-2.5 rounded-xl bg-navySurface border border-navyBorderLight text-iceText font-mono text-xs tracking-wide hover:border-mutedBlueLight transition">
+               class="px-5 py-2.5 rounded-xl bg-navySurface border border-mutedBlueLight/70 text-iceText font-mono text-xs tracking-wide hover:bg-mutedBlue transition">
               Launch Physics Simulations
             </a>
             <a href="https://orcid.org/0009-0007-6643-6658" target="_blank" rel="noopener noreferrer"
-               class="px-4 py-2.5 rounded-xl bg-navySurface/60 border border-navyBorder text-slateSoft font-mono text-xs hover:text-mutedBlueLight hover:border-navyBorderLight transition">
+               class="px-4 py-2.5 rounded-xl bg-navySurface/60 border border-navyBorder text-iceText/80 font-mono text-xs hover:text-iceText hover:border-mutedBlueLight transition">
               ORCID 0009-0007-6643-6658 &#8599;
             </a>
           </div>
@@ -277,7 +277,7 @@
       </section>
 
       <!-- ==================== 3. ABOUT SECTION ==================== -->
-      <section id="about" class="py-20 sm:py-24 border-b border-navyBorder/80 reveal-section">
+      <section id="about" class="py-20 sm:py-24 border-b border-navyBorder reveal-section">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-5">
             <span class="font-mono text-xs uppercase tracking-widest text-mutedBlueLight block mb-2">
@@ -286,12 +286,12 @@
             <h2 class="font-serif text-3xl sm:text-4xl text-iceText tracking-tight mb-4">
               Academic Direction &amp; Curiosity
             </h2>
-            <p class="text-sm text-slateSoft leading-relaxed">
+            <p class="text-sm text-iceText/75 leading-relaxed">
               Bridging analytical rigor with engineering flight systems and astrophysical inquiry.
             </p>
           </div>
 
-          <div class="lg:col-span-7 space-y-5 text-sm sm:text-base text-slateSoft leading-relaxed">
+          <div class="lg:col-span-7 space-y-5 text-sm sm:text-base text-iceText/85 leading-relaxed">
             <p>
               My academic focus begins with foundational mathematics—calculus, linear algebra, differential equations, and complex analysis—and extends directly into classical and modern physics. Understanding how equations govern real physical phenomena is at the center of everything I study.
             </p>
@@ -307,17 +307,17 @@
               <div class="p-4 rounded-xl bg-navySurface border border-navyBorder">
                 <span class="font-mono text-[11px] text-mutedBlueLight block mb-1">Discipline I</span>
                 <h3 class="font-serif text-base text-iceText">Mathematics</h3>
-                <p class="text-xs text-slateSoft mt-1">Analysis, series, differential equations &amp; complex planes.</p>
+                <p class="text-xs text-iceText/75 mt-1">Analysis, series, differential equations &amp; complex planes.</p>
               </div>
               <div class="p-4 rounded-xl bg-navySurface border border-navyBorder">
                 <span class="font-mono text-[11px] text-mutedBlueLight block mb-1">Discipline II</span>
                 <h3 class="font-serif text-base text-iceText">Aerospace &amp; Physics</h3>
-                <p class="text-xs text-slateSoft mt-1">Mechanics, wave phenomena, flight &amp; orbital systems.</p>
+                <p class="text-xs text-iceText/75 mt-1">Mechanics, wave phenomena, flight &amp; orbital systems.</p>
               </div>
               <div class="p-4 rounded-xl bg-navySurface border border-navyBorder">
                 <span class="font-mono text-[11px] text-mutedBlueLight block mb-1">Discipline III</span>
                 <h3 class="font-serif text-base text-iceText">Astrophysics</h3>
-                <p class="text-xs text-slateSoft mt-1">Celestial dynamics, gravitation &amp; computational modeling.</p>
+                <p class="text-xs text-iceText/75 mt-1">Celestial dynamics, gravitation &amp; computational modeling.</p>
               </div>
             </div>
           </div>
@@ -325,7 +325,7 @@
       </section>
 
       <!-- ==================== 4. INTERACTIVE MATHEMATICS LAB ==================== -->
-      <section id="math-lab" class="py-20 sm:py-24 border-b border-navyBorder/80 reveal-section">
+      <section id="math-lab" class="py-20 sm:py-24 border-b border-navyBorder reveal-section">
         <div class="mb-10">
           <span class="font-mono text-xs uppercase tracking-widest text-mutedBlueLight block mb-2">
             02 / Interactive Mathematics Lab
@@ -333,7 +333,7 @@
           <h2 class="font-serif text-3xl sm:text-4xl text-iceText tracking-tight mb-3">
             Three Fundamental Equations in Motion
           </h2>
-          <p class="text-sm sm:text-base text-slateSoft max-w-2xl leading-relaxed">
+          <p class="text-sm sm:text-base text-iceText/75 max-w-2xl leading-relaxed">
             Select an equation below and adjust its parameters in real time to observe complex rotation, golden-ratio convergence, and quantum wave-packet evolution.
           </p>
         </div>
@@ -341,15 +341,15 @@
         <!-- Equation Selector Tabs -->
         <div class="flex flex-wrap gap-2.5 mb-6" role="tablist" aria-label="Mathematics Lab Equations">
           <button type="button" data-eq="euler" role="tab" aria-selected="true"
-                  class="math-tab px-4 py-2.5 rounded-xl font-mono text-xs transition bg-mutedBlue text-white border border-mutedBlueLight">
+                  class="math-tab px-4 py-2.5 rounded-xl font-mono text-xs font-medium transition bg-mutedBlueLight text-midnight border border-iceText">
             1. Euler&rsquo;s Identity (e<sup>i&pi;</sup> + 1 = 0)
           </button>
           <button type="button" data-eq="fibonacci" role="tab" aria-selected="false"
-                  class="math-tab px-4 py-2.5 rounded-xl font-mono text-xs transition bg-navySurface text-slateSoft border border-navyBorder hover:border-navyBorderLight hover:text-iceText">
+                  class="math-tab px-4 py-2.5 rounded-xl font-mono text-xs transition bg-navySurface text-iceText/80 border border-navyBorder hover:border-mutedBlueLight hover:text-iceText">
             2. Fibonacci Sequence &amp; &phi;
           </button>
           <button type="button" data-eq="schrodinger" role="tab" aria-selected="false"
-                  class="math-tab px-4 py-2.5 rounded-xl font-mono text-xs transition bg-navySurface text-slateSoft border border-navyBorder hover:border-navyBorderLight hover:text-iceText">
+                  class="math-tab px-4 py-2.5 rounded-xl font-mono text-xs transition bg-navySurface text-iceText/80 border border-navyBorder hover:border-mutedBlueLight hover:text-iceText">
             3. Schr&ouml;dinger Equation
           </button>
         </div>
@@ -357,7 +357,7 @@
         <!-- Interactive Lab Card -->
         <div class="rounded-2xl bg-navySurface border border-navyBorder overflow-hidden">
           <!-- Equation Formula Header Bar -->
-          <div class="px-6 py-4 bg-navyElevated/70 border-b border-navyBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="px-6 py-4 bg-midnight/60 border-b border-navyBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span id="math-eq-title" class="font-serif text-lg text-iceText block">
                 Euler&rsquo;s Formula &amp; Identity on the Complex Plane
@@ -366,19 +366,19 @@
                 e^(i&theta;) = cos(&theta;) + i&middot;sin(&theta;) &nbsp;|&nbsp; At &theta; = &pi;: e^(i&pi;) + 1 = 0
               </span>
             </div>
-            <span id="math-eq-badge" class="self-start sm:self-center px-3 py-1 rounded-full bg-midnight border border-navyBorderLight font-mono text-[11px] text-slateSoft">
+            <span id="math-eq-badge" class="self-start sm:self-center px-3 py-1 rounded-full bg-midnight border border-mutedBlueLight/60 font-mono text-[11px] text-iceText/85">
               Complex Analysis
             </span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12">
             <!-- Canvas Stage -->
-            <div class="lg:col-span-8 p-4 sm:p-6 bg-midnight/70 border-b lg:border-b-0 lg:border-r border-navyBorder flex flex-col">
-              <div class="relative w-full h-72 sm:h-96 rounded-xl bg-[#060B15] border border-navyBorder overflow-hidden">
+            <div class="lg:col-span-8 p-4 sm:p-6 bg-midnight/75 border-b lg:border-b-0 lg:border-r border-navyBorder flex flex-col">
+              <div class="relative w-full h-72 sm:h-96 rounded-xl bg-midnight border border-navyBorder overflow-hidden">
                 <canvas id="math-canvas"></canvas>
               </div>
               <!-- Live Mathematical Telemetry Strip -->
-              <div id="math-readout" class="mt-3 px-4 py-2.5 rounded-xl bg-navySurface border border-navyBorder font-mono text-xs text-slateSoft flex flex-wrap items-center justify-between gap-3">
+              <div id="math-readout" class="mt-3 px-4 py-2.5 rounded-xl bg-navySurface border border-navyBorder font-mono text-xs text-iceText/85 flex flex-wrap items-center justify-between gap-3">
                 <span>&theta; = 3.1416 rad (180.0&deg;)</span>
                 <span class="text-mutedBlueLight">e^(i&theta;) = -1.0000 + 0.0000i</span>
               </div>
@@ -394,7 +394,7 @@
                     <span id="euler-theta-val" class="text-mutedBlueLight">3.14 rad</span>
                   </div>
                   <input type="range" id="euler-theta" min="0" max="6.283185" step="0.01" value="3.14159" />
-                  <div class="flex justify-between font-mono text-[10px] text-slateDim mt-1">
+                  <div class="flex justify-between font-mono text-[10px] text-mutedBlueLight/80 mt-1">
                     <span>0</span>
                     <span>&pi;/2</span>
                     <span>&pi;</span>
@@ -413,16 +413,16 @@
 
                 <div class="pt-2 flex flex-wrap gap-2">
                   <button type="button" id="euler-snap-pi"
-                          class="px-3.5 py-2 rounded-lg bg-mutedBlue/20 border border-mutedBlueLight text-xs font-mono text-iceText hover:bg-mutedBlue/35 transition">
+                          class="px-3.5 py-2 rounded-lg bg-mutedBlue border border-mutedBlueLight text-xs font-mono text-iceText hover:bg-mutedBlueLight hover:text-midnight transition">
                     Snap &theta; = &pi; (Identity)
                   </button>
                   <button type="button" id="euler-animate-btn"
-                          class="px-3.5 py-2 rounded-lg bg-midnight border border-navyBorderLight text-xs font-mono text-slateSoft hover:text-iceText transition">
+                          class="px-3.5 py-2 rounded-lg bg-midnight border border-navyBorder text-xs font-mono text-iceText/85 hover:border-mutedBlueLight transition">
                     Auto-Rotate: Off
                   </button>
                 </div>
 
-                <p class="text-xs text-slateSoft leading-relaxed border-t border-navyBorder pt-4">
+                <p class="text-xs text-iceText/75 leading-relaxed border-t border-navyBorder pt-4">
                   When <span class="font-mono text-iceText">R = 1</span> and <span class="font-mono text-iceText">&theta; = &pi;</span>, the unit vector lands at <span class="font-mono text-mutedBlueLight">(-1, 0)</span>, uniting <span class="font-mono text-iceText">e, i, &pi;, 1, 0</span> in a single identity.
                 </p>
               </div>
@@ -440,19 +440,19 @@
                 <div class="flex items-center justify-between pt-1">
                   <span class="font-mono text-xs text-iceText">Golden Spiral Arcs</span>
                   <button type="button" id="fib-spiral-toggle"
-                          class="px-3 py-1.5 rounded-lg bg-mutedBlue/20 border border-mutedBlueLight font-mono text-xs text-iceText">
+                          class="px-3 py-1.5 rounded-lg bg-mutedBlue border border-mutedBlueLight font-mono text-xs text-iceText">
                     Visible
                   </button>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-midnight border border-navyBorder">
-                  <span class="font-mono text-[11px] text-slateDim block mb-1">Sequence F<sub>1</sub> &hellip; F<sub>n</sub></span>
+                  <span class="font-mono text-[11px] text-mutedBlueLight block mb-1">Sequence F<sub>1</sub> &hellip; F<sub>n</sub></span>
                   <p id="fib-sequence-list" class="font-mono text-xs text-iceText break-words leading-relaxed">
                     1, 1, 2, 3, 5, 8, 13, 21, 34
                   </p>
                 </div>
 
-                <p class="text-xs text-slateSoft leading-relaxed border-t border-navyBorder pt-4">
+                <p class="text-xs text-iceText/75 leading-relaxed border-t border-navyBorder pt-4">
                   Each square has side length <span class="font-mono text-iceText">F<sub>k</sub> = F<sub>k-1</sub> + F<sub>k-2</sub></span>. As <span class="font-mono text-iceText">n</span> increases, <span class="font-mono text-mutedBlueLight">F<sub>n</sub> / F<sub>n-1</sub></span> converges to <span class="font-mono text-iceText">&phi; &approx; 1.618034</span>.
                 </p>
               </div>
@@ -485,12 +485,12 @@
 
                 <div class="pt-1 flex flex-wrap gap-2">
                   <button type="button" id="sch-reset-btn"
-                          class="px-3.5 py-2 rounded-lg bg-mutedBlue/20 border border-mutedBlueLight text-xs font-mono text-iceText hover:bg-mutedBlue/35 transition">
+                          class="px-3.5 py-2 rounded-lg bg-mutedBlue border border-mutedBlueLight text-xs font-mono text-iceText hover:bg-mutedBlueLight hover:text-midnight transition">
                     Reset Wave Packet
                   </button>
                 </div>
 
-                <p class="text-xs text-slateSoft leading-relaxed border-t border-navyBorder pt-4">
+                <p class="text-xs text-iceText/75 leading-relaxed border-t border-navyBorder pt-4">
                   Solves the 1D time-dependent Schr&ouml;dinger equation via staggered leapfrog integration, showing probability density <span class="font-mono text-mutedBlueLight">|&psi;(x,t)|&sup2;</span> (shaded) and <span class="font-mono text-iceText">Re(&psi;)</span> scattering off potential <span class="font-mono text-iceText">V(x)</span>.
                 </p>
               </div>
@@ -500,7 +500,7 @@
       </section>
 
       <!-- ==================== 5. PHYSICS & SPACE SIMULATIONS ==================== -->
-      <section id="physics-space" class="py-20 sm:py-24 border-b border-navyBorder/80 reveal-section">
+      <section id="physics-space" class="py-20 sm:py-24 border-b border-navyBorder reveal-section">
         <div class="mb-10">
           <span class="font-mono text-xs uppercase tracking-widest text-mutedBlueLight block mb-2">
             03 / Physics &amp; Space Simulations
@@ -508,7 +508,7 @@
           <h2 class="font-serif text-3xl sm:text-4xl text-iceText tracking-tight mb-3">
             Orbital Mechanics &amp; Wave Interference
           </h2>
-          <p class="text-sm sm:text-base text-slateSoft max-w-2xl leading-relaxed">
+          <p class="text-sm sm:text-base text-iceText/75 max-w-2xl leading-relaxed">
             Lightweight numerical simulations exploring Keplerian planetary trajectories and acoustic/electromagnetic wave superposition.
           </p>
         </div>
@@ -520,22 +520,22 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <h3 class="font-serif text-xl text-iceText">Two-Body Orbital Mechanics</h3>
-                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-midnight border border-navyBorderLight text-mutedBlueLight">
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-midnight border border-mutedBlueLight/60 text-mutedBlueLight">
                   F = -GMm / r&sup2;
                 </span>
               </div>
-              <p class="text-xs text-slateSoft mb-4 leading-relaxed">
+              <p class="text-xs text-iceText/75 mb-4 leading-relaxed">
                 Velocity-Verlet integration of a satellite orbiting a primary mass. Adjust gravitational strength or launch tangential velocity to observe circular, elliptical, or escape trajectories.
               </p>
 
-              <div class="relative w-full h-64 rounded-xl bg-[#060B15] border border-navyBorder overflow-hidden mb-4">
+              <div class="relative w-full h-64 rounded-xl bg-midnight border border-navyBorder overflow-hidden mb-4">
                 <canvas id="orbit-canvas"></canvas>
               </div>
 
               <!-- Orbit Telemetry -->
-              <div id="orbit-telemetry" class="mb-4 px-3.5 py-2 rounded-lg bg-midnight border border-navyBorder font-mono text-[11px] text-slateSoft flex justify-between">
-                <span>r = 120.0 units</span>
-                <span class="text-mutedBlueLight">v = 2.89 u/s</span>
+              <div id="orbit-telemetry" class="mb-4 px-3.5 py-2 rounded-lg bg-midnight border border-navyBorder font-mono text-[11px] text-iceText/85 flex justify-between">
+                <span>r = 105.0 units</span>
+                <span class="text-mutedBlueLight">v = 3.09 u/s</span>
               </div>
             </div>
 
@@ -552,18 +552,26 @@
               <div>
                 <div class="flex justify-between font-mono text-xs mb-1">
                   <label for="orbit-vel" class="text-iceText">Initial Tangential Velocity</label>
-                  <span id="orbit-vel-val" class="text-mutedBlueLight">2.89</span>
+                  <span id="orbit-vel-val" class="text-mutedBlueLight">3.09</span>
                 </div>
-                <input type="range" id="orbit-vel" min="1.6" max="4.2" step="0.05" value="2.89" />
+                <input type="range" id="orbit-vel" min="1.6" max="4.2" step="0.05" value="3.09" />
+              </div>
+
+              <div>
+                <div class="flex justify-between font-mono text-xs mb-1">
+                  <label for="orbit-trail" class="text-iceText">Orbital Trail Length</label>
+                  <span id="orbit-trail-val" class="text-mutedBlueLight">180 pts</span>
+                </div>
+                <input type="range" id="orbit-trail" min="40" max="360" step="20" value="180" />
               </div>
 
               <div class="flex items-center justify-between pt-1">
                 <button type="button" id="orbit-reset-btn"
-                        class="px-3.5 py-1.5 rounded-lg bg-mutedBlue/20 border border-mutedBlueLight font-mono text-xs text-iceText hover:bg-mutedBlue/35 transition">
+                        class="px-3.5 py-1.5 rounded-lg bg-mutedBlue border border-mutedBlueLight font-mono text-xs text-iceText hover:bg-mutedBlueLight hover:text-midnight transition">
                   Launch Orbit
                 </button>
                 <button type="button" id="orbit-circular-btn"
-                        class="px-3.5 py-1.5 rounded-lg bg-midnight border border-navyBorderLight font-mono text-xs text-slateSoft hover:text-iceText transition">
+                        class="px-3.5 py-1.5 rounded-lg bg-midnight border border-navyBorder font-mono text-xs text-iceText/85 hover:border-mutedBlueLight transition">
                   Circular Velocity
                 </button>
               </div>
@@ -575,20 +583,20 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <h3 class="font-serif text-xl text-iceText">Wave Superposition &amp; Beats</h3>
-                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-midnight border border-navyBorderLight text-mutedBlueLight">
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-midnight border border-mutedBlueLight/60 text-mutedBlueLight">
                   y = y<sub>1</sub> + y<sub>2</sub>
                 </span>
               </div>
-              <p class="text-xs text-slateSoft mb-4 leading-relaxed">
+              <p class="text-xs text-iceText/75 mb-4 leading-relaxed">
                 Real-time interference of two harmonic waves with adjustable frequencies and phase offset, illustrating constructive reinforcement, destructive cancellation, and beat envelopes.
               </p>
 
-              <div class="relative w-full h-64 rounded-xl bg-[#060B15] border border-navyBorder overflow-hidden mb-4">
+              <div class="relative w-full h-64 rounded-xl bg-midnight border border-navyBorder overflow-hidden mb-4">
                 <canvas id="wave-canvas"></canvas>
               </div>
 
               <!-- Wave Telemetry -->
-              <div id="wave-telemetry" class="mb-4 px-3.5 py-2 rounded-lg bg-midnight border border-navyBorder font-mono text-[11px] text-slateSoft flex justify-between">
+              <div id="wave-telemetry" class="mb-4 px-3.5 py-2 rounded-lg bg-midnight border border-navyBorder font-mono text-[11px] text-iceText/85 flex justify-between">
                 <span>Beat Frequency: |f<sub>1</sub> - f<sub>2</sub>| = 0.5 Hz</span>
                 <span class="text-mutedBlueLight">&Delta;&phi; = 0.00 rad</span>
               </div>
@@ -626,7 +634,7 @@
       </section>
 
       <!-- ==================== 6. PROJECT SHOWCASE ==================== -->
-      <section id="projects" class="py-20 sm:py-24 border-b border-navyBorder/80 reveal-section">
+      <section id="projects" class="py-20 sm:py-24 border-b border-navyBorder reveal-section">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-mutedBlueLight block mb-2">
@@ -644,25 +652,25 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- Project Card 1 -->
-          <article class="group rounded-2xl bg-navySurface border border-navyBorder hover:border-mutedBlueLight/80 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <article class="group rounded-2xl bg-navySurface border border-navyBorder hover:border-mutedBlueLight p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-midnight border border-navyBorder text-mutedBlueLight">
                   Visualisation
                 </span>
                 <a href="https://github.com/gargoyletower" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository"
-                   class="text-slateSoft hover:text-iceText font-mono text-xs">
+                   class="text-iceText/80 hover:text-mutedBlueLight font-mono text-xs">
                   GitHub &#8599;
                 </a>
               </div>
               <h3 class="font-serif text-xl text-iceText mb-2.5 group-hover:text-mutedBlueLight transition">
-                Manim Mathematical Animations
+                Manim Mathematical Visualisations
               </h3>
-              <p class="text-sm text-slateSoft leading-relaxed mb-5">
+              <p class="text-sm text-iceText/75 leading-relaxed mb-5">
                 Programmatic mathematical animations illustrating calculus concepts, geometric transformations, series convergence, and physical derivations using Python and the Manim engine.
               </p>
             </div>
-            <div class="pt-4 border-t border-navyBorder flex flex-wrap gap-2 font-mono text-[11px] text-slateDim">
+            <div class="pt-4 border-t border-navyBorder flex flex-wrap gap-2 font-mono text-[11px] text-mutedBlueLight">
               <span class="px-2 py-0.5 rounded bg-midnight border border-navyBorder">Python</span>
               <span class="px-2 py-0.5 rounded bg-midnight border border-navyBorder">Manim</span>
               <span class="px-2 py-0.5 rounded bg-midnight border border-navyBorder">LaTeX</span>
@@ -670,25 +678,25 @@
           </article>
 
           <!-- Project Card 2 -->
-          <article class="group rounded-2xl bg-navySurface border border-navyBorder hover:border-mutedBlueLight/80 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <article class="group rounded-2xl bg-navySurface border border-navyBorder hover:border-mutedBlueLight p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-midnight border border-navyBorder text-mutedBlueLight">
                   Physics &amp; Simulation
                 </span>
                 <a href="https://github.com/gargoyletower" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository"
-                   class="text-slateSoft hover:text-iceText font-mono text-xs">
+                   class="text-iceText/80 hover:text-mutedBlueLight font-mono text-xs">
                   GitHub &#8599;
                 </a>
               </div>
               <h3 class="font-serif text-xl text-iceText mb-2.5 group-hover:text-mutedBlueLight transition">
-                Computational Physics &amp; Orbital Models
+                Computational Physics &amp; Orbital Scripts
               </h3>
-              <p class="text-sm text-slateSoft leading-relaxed mb-5">
+              <p class="text-sm text-iceText/75 leading-relaxed mb-5">
                 Numerical experiments exploring classical mechanics, two-body gravitational trajectories, wave equations, and differential equation solvers built for conceptual clarity.
               </p>
             </div>
-            <div class="pt-4 border-t border-navyBorder flex flex-wrap gap-2 font-mono text-[11px] text-slateDim">
+            <div class="pt-4 border-t border-navyBorder flex flex-wrap gap-2 font-mono text-[11px] text-mutedBlueLight">
               <span class="px-2 py-0.5 rounded bg-midnight border border-navyBorder">Python</span>
               <span class="px-2 py-0.5 rounded bg-midnight border border-navyBorder">Numerical Methods</span>
               <span class="px-2 py-0.5 rounded bg-midnight border border-navyBorder">Astrophysics</span>
@@ -696,25 +704,25 @@
           </article>
 
           <!-- Project Card 3 -->
-          <article class="group rounded-2xl bg-navySurface border border-navyBorder hover:border-mutedBlueLight/80 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+          <article class="group rounded-2xl bg-navySurface border border-navyBorder hover:border-mutedBlueLight p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-midnight border border-navyBorder text-mutedBlueLight">
                   Web &amp; Open Archive
                 </span>
                 <a href="https://github.com/gargoyletower" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository"
-                   class="text-slateSoft hover:text-iceText font-mono text-xs">
+                   class="text-iceText/80 hover:text-mutedBlueLight font-mono text-xs">
                   GitHub &#8599;
                 </a>
               </div>
               <h3 class="font-serif text-xl text-iceText mb-2.5 group-hover:text-mutedBlueLight transition">
-                Personal Academic Portfolio &amp; Lab
+                Open-Source Academic Web Portfolio
               </h3>
-              <p class="text-sm text-slateSoft leading-relaxed mb-5">
+              <p class="text-sm text-iceText/75 leading-relaxed mb-5">
                 Lightweight, open-source academic hub hosted via GitHub and Cloudflare Pages, integrating real-time HTML5 mathematical and physical simulations with ORCID research indexing.
               </p>
             </div>
-            <div class="pt-4 border-t border-navyBorder flex flex-wrap gap-2 font-mono text-[11px] text-slateDim">
+            <div class="pt-4 border-t border-navyBorder flex flex-wrap gap-2 font-mono text-[11px] text-mutedBlueLight">
               <span class="px-2 py-0.5 rounded bg-midnight border border-navyBorder">HTML5 Canvas</span>
               <span class="px-2 py-0.5 rounded bg-midnight border border-navyBorder">JavaScript</span>
               <span class="px-2 py-0.5 rounded bg-midnight border border-navyBorder">Cloudflare Pages</span>
@@ -724,7 +732,7 @@
       </section>
 
       <!-- ==================== 7. ACADEMIC JOURNEY TIMELINE ==================== -->
-      <section id="journey" class="py-20 sm:py-24 border-b border-navyBorder/80 reveal-section">
+      <section id="journey" class="py-20 sm:py-24 border-b border-navyBorder reveal-section">
         <div class="mb-12">
           <span class="font-mono text-xs uppercase tracking-widest text-mutedBlueLight block mb-2">
             05 / Academic Journey
@@ -734,33 +742,33 @@
           </h2>
         </div>
 
-        <div class="relative border-l border-navyBorderLight ml-3 sm:ml-4 space-y-10 pl-7 sm:pl-9">
+        <div class="relative border-l border-mutedBlueLight/60 ml-3 sm:ml-4 space-y-10 pl-7 sm:pl-9">
           <!-- Stage 1 -->
           <div class="relative">
             <span class="absolute -left-[35px] sm:-left-[43px] top-1.5 w-3 h-3 rounded-full bg-mutedBlueLight ring-4 ring-midnight"></span>
             <span class="font-mono text-xs text-mutedBlueLight block mb-1">Stage 01 &middot; Current Foundation</span>
             <h3 class="font-serif text-xl text-iceText mb-2">Mathematics, Physics &amp; Scientific Visualisation</h3>
-            <p class="text-sm text-slateSoft leading-relaxed max-w-2xl">
+            <p class="text-sm text-iceText/75 leading-relaxed max-w-2xl">
               Building deep fluency in calculus, linear algebra, classical mechanics, and electromagnetism while creating mathematical visualisations with Manim and documenting independent work under ORCID <span class="font-mono text-iceText">0009-0007-6643-6658</span>.
             </p>
           </div>
 
           <!-- Stage 2 -->
           <div class="relative">
-            <span class="absolute -left-[35px] sm:-left-[43px] top-1.5 w-3 h-3 rounded-full bg-navyElevated border-2 border-mutedBlueLight ring-4 ring-midnight"></span>
-            <span class="font-mono text-xs text-slateSoft block mb-1">Stage 02 &middot; Engineering Pursuit</span>
+            <span class="absolute -left-[35px] sm:-left-[43px] top-1.5 w-3 h-3 rounded-full bg-navySurface border-2 border-mutedBlueLight ring-4 ring-midnight"></span>
+            <span class="font-mono text-xs text-iceText/80 block mb-1">Stage 02 &middot; Engineering Pursuit</span>
             <h3 class="font-serif text-xl text-iceText mb-2">Aerospace Engineering</h3>
-            <p class="text-sm text-slateSoft leading-relaxed max-w-2xl">
+            <p class="text-sm text-iceText/75 leading-relaxed max-w-2xl">
               Focusing on aerodynamics, propulsion systems, orbital mechanics, spacecraft structures, and control theory—applying rigorous physics and mathematics to atmospheric and spaceflight engineering.
             </p>
           </div>
 
           <!-- Stage 3 -->
           <div class="relative">
-            <span class="absolute -left-[35px] sm:-left-[43px] top-1.5 w-3 h-3 rounded-full bg-navyElevated border-2 border-mutedBlue ring-4 ring-midnight"></span>
-            <span class="font-mono text-xs text-slateSoft block mb-1">Stage 03 &middot; Long-Term Research Horizon</span>
+            <span class="absolute -left-[35px] sm:-left-[43px] top-1.5 w-3 h-3 rounded-full bg-navySurface border-2 border-mutedBlue ring-4 ring-midnight"></span>
+            <span class="font-mono text-xs text-iceText/80 block mb-1">Stage 03 &middot; Long-Term Research Horizon</span>
             <h3 class="font-serif text-xl text-iceText mb-2">Astrophysics &amp; Computational Cosmology</h3>
-            <p class="text-sm text-slateSoft leading-relaxed max-w-2xl">
+            <p class="text-sm text-iceText/75 leading-relaxed max-w-2xl">
               Transitioning into astrophysics research—investigating celestial dynamics, stellar and galactic physics, and numerical simulations of astrophysical phenomena.
             </p>
           </div>
@@ -776,7 +784,7 @@
           <h2 class="font-serif text-3xl sm:text-4xl text-iceText tracking-tight mb-3">
             Academic Correspondence &amp; Profiles
           </h2>
-          <p class="text-sm sm:text-base text-slateSoft max-w-2xl leading-relaxed">
+          <p class="text-sm sm:text-base text-iceText/75 max-w-2xl leading-relaxed">
             Open to discussions on mathematics, physics, aerospace engineering, astrophysics, and scientific visualisation.
           </p>
         </div>
@@ -785,13 +793,13 @@
           <!-- Email -->
           <div class="p-5 rounded-2xl bg-navySurface border border-navyBorder flex items-center justify-between gap-4">
             <div class="min-w-0">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-slateDim block mb-1">Email</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-mutedBlueLight block mb-1">Email</span>
               <a href="mailto:aviral.mishra1407@gmail.com" class="font-mono text-xs sm:text-sm text-iceText hover:text-mutedBlueLight transition truncate block">
                 aviral.mishra1407@gmail.com
               </a>
             </div>
             <button type="button" data-copy="aviral.mishra1407@gmail.com" data-label="Email"
-                    class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-midnight border border-navyBorderLight font-mono text-xs text-slateSoft hover:text-iceText transition">
+                    class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-midnight border border-mutedBlueLight/60 font-mono text-xs text-iceText hover:bg-mutedBlue transition">
               Copy
             </button>
           </div>
@@ -799,14 +807,14 @@
           <!-- ORCID -->
           <div class="p-5 rounded-2xl bg-navySurface border border-navyBorder flex items-center justify-between gap-4">
             <div class="min-w-0">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-slateDim block mb-1">ORCID Researcher iD</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-mutedBlueLight block mb-1">ORCID Researcher iD</span>
               <a href="https://orcid.org/0009-0007-6643-6658" target="_blank" rel="noopener noreferrer"
-                 class="font-mono text-xs sm:text-sm text-mutedBlueLight hover:text-iceText transition truncate block">
+                 class="font-mono text-xs sm:text-sm text-iceText hover:text-mutedBlueLight transition truncate block">
                 0009-0007-6643-6658
               </a>
             </div>
             <a href="https://orcid.org/0009-0007-6643-6658" target="_blank" rel="noopener noreferrer"
-               class="shrink-0 px-3 py-1.5 rounded-lg bg-midnight border border-navyBorderLight font-mono text-xs text-slateSoft hover:text-iceText transition">
+               class="shrink-0 px-3 py-1.5 rounded-lg bg-midnight border border-mutedBlueLight/60 font-mono text-xs text-iceText hover:bg-mutedBlue transition">
               Record &#8599;
             </a>
           </div>
@@ -814,14 +822,14 @@
           <!-- GitHub -->
           <div class="p-5 rounded-2xl bg-navySurface border border-navyBorder flex items-center justify-between gap-4">
             <div class="min-w-0">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-slateDim block mb-1">GitHub</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-mutedBlueLight block mb-1">GitHub</span>
               <a href="https://github.com/gargoyletower" target="_blank" rel="noopener noreferrer"
                  class="font-mono text-xs sm:text-sm text-iceText hover:text-mutedBlueLight transition truncate block">
                 github.com/gargoyletower
               </a>
             </div>
             <a href="https://github.com/gargoyletower" target="_blank" rel="noopener noreferrer"
-               class="shrink-0 px-3 py-1.5 rounded-lg bg-midnight border border-navyBorderLight font-mono text-xs text-slateSoft hover:text-iceText transition">
+               class="shrink-0 px-3 py-1.5 rounded-lg bg-midnight border border-mutedBlueLight/60 font-mono text-xs text-iceText hover:bg-mutedBlue transition">
               Profile &#8599;
             </a>
           </div>
@@ -829,17 +837,17 @@
           <!-- LinkedIn & Discord -->
           <div class="p-5 rounded-2xl bg-navySurface border border-navyBorder flex items-center justify-between gap-4">
             <div class="min-w-0">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-slateDim block mb-1">LinkedIn &amp; Discord</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-mutedBlueLight block mb-1">LinkedIn &amp; Discord</span>
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-iceText">
                 <a href="https://www.linkedin.com/in/gargoylextower" target="_blank" rel="noopener noreferrer" class="hover:text-mutedBlueLight transition">
                   in/gargoylextower &#8599;
                 </a>
-                <span class="text-slateDim">&middot;</span>
-                <span class="text-slateSoft">Discord: <span class="text-iceText">gargoyle.dc</span></span>
+                <span class="text-mutedBlueLight">&middot;</span>
+                <span class="text-iceText/80">Discord: <span class="text-iceText">gargoyle.dc</span></span>
               </div>
             </div>
             <button type="button" data-copy="gargoyle.dc" data-label="Discord handle"
-                    class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-midnight border border-navyBorderLight font-mono text-xs text-slateSoft hover:text-iceText transition">
+                    class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-midnight border border-mutedBlueLight/60 font-mono text-xs text-iceText hover:bg-mutedBlue transition">
               Copy DC
             </button>
           </div>
@@ -849,15 +857,15 @@
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-navyBorder/80 py-8 bg-midnight">
-      <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slateDim">
+    <footer class="border-t border-navyBorder py-8 bg-midnight">
+      <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-mutedBlueLight">
         <div>
           &copy; <span id="year-span">2026</span> Aviral Mishra &middot; ORCID
-          <a href="https://orcid.org/0009-0007-6643-6658" target="_blank" rel="noopener noreferrer" class="text-slateSoft hover:text-mutedBlueLight transition">
+          <a href="https://orcid.org/0009-0007-6643-6658" target="_blank" rel="noopener noreferrer" class="text-iceText hover:text-mutedBlueLight transition">
             0009-0007-6643-6658
           </a>
         </div>
-        <a href="#home" class="text-slateSoft hover:text-iceText transition">
+        <a href="#home" class="text-iceText/85 hover:text-iceText transition">
           Return to Top &uarr;
         </a>
       </div>
@@ -866,7 +874,7 @@
 
   <!-- Minimal Toast Notification -->
   <div id="toast-bar" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
-    <div class="px-4 py-2.5 rounded-xl bg-navyElevated border border-mutedBlueLight font-mono text-xs text-iceText shadow-lg">
+    <div class="px-4 py-2.5 rounded-xl bg-navySurface border border-mutedBlueLight font-mono text-xs text-iceText shadow-lg">
       <span id="toast-text">Copied</span>
     </div>
   </div>
@@ -875,6 +883,16 @@
   <script>
     (function () {
       'use strict';
+
+      // Palette Constants for HTML5 Canvases
+      const PALETTE = {
+        bg: '#0E0B1D',
+        surface: '#2A1E4D',
+        slateBorder: '#3A3A52',
+        royalPurple: '#5A3B8C',
+        softLavender: '#8B7CC7',
+        paleLilac: '#C9C2E3',
+      };
 
       // Set current year
       const yearSpan = document.getElementById('year-span');
@@ -1041,7 +1059,7 @@
         const py = cy - r * sinT * unitScale;
 
         // Subtle Grid
-        ctx.strokeStyle = 'rgba(30, 45, 74, 0.45)';
+        ctx.strokeStyle = 'rgba(58, 58, 82, 0.45)';
         ctx.lineWidth = 1;
         for (let g = -2; g <= 2; g += 0.5) {
           const gx = cx + g * unitScale;
@@ -1051,7 +1069,7 @@
         }
 
         // Real & Imaginary Axes
-        ctx.strokeStyle = '#334B75';
+        ctx.strokeStyle = PALETTE.royalPurple;
         ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(w - 20, cy); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(cx, 20); ctx.lineTo(cx, h - 20); ctx.stroke();
@@ -1059,21 +1077,21 @@
         // Unit Reference Circle (dashed)
         ctx.save();
         ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = 'rgba(122, 159, 212, 0.35)';
+        ctx.strokeStyle = 'rgba(139, 124, 199, 0.42)';
         ctx.beginPath();
         ctx.arc(cx, cy, unitScale, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
 
         // Active Radius Circle
-        ctx.strokeStyle = 'rgba(122, 159, 212, 0.65)';
+        ctx.strokeStyle = 'rgba(201, 194, 227, 0.65)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(cx, cy, r * unitScale, 0, Math.PI * 2);
         ctx.stroke();
 
         // Angle Sector Fill
-        ctx.fillStyle = 'rgba(74, 112, 168, 0.16)';
+        ctx.fillStyle = 'rgba(90, 59, 140, 0.28)';
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, Math.min(r * unitScale * 0.42, 46), 0, -theta, true);
@@ -1081,7 +1099,7 @@
         ctx.fill();
 
         // Cosine & Sine Projections
-        ctx.strokeStyle = '#64748B';
+        ctx.strokeStyle = PALETTE.softLavender;
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
@@ -1090,7 +1108,7 @@
         ctx.stroke();
 
         // Complex Vector R * e^(i*theta)
-        ctx.strokeStyle = '#93C5FD';
+        ctx.strokeStyle = PALETTE.paleLilac;
         ctx.lineWidth = 2.4;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
@@ -1098,13 +1116,13 @@
         ctx.stroke();
 
         // Point Marker
-        ctx.fillStyle = '#F1F5F9';
+        ctx.fillStyle = PALETTE.paleLilac;
         ctx.beginPath();
         ctx.arc(px, py, 5, 0, Math.PI * 2);
         ctx.fill();
 
         // Axis Labels
-        ctx.fillStyle = '#94A3B8';
+        ctx.fillStyle = PALETTE.softLavender;
         ctx.font = '11px "JetBrains Mono", monospace';
         ctx.fillText('Re(z)', w - 52, cy - 8);
         ctx.fillText('Im(z)', cx + 8, 28);
@@ -1151,7 +1169,6 @@
         fibSequenceList.textContent = seq.join(', ');
 
         // Build square bounding boxes in unit coordinates
-        // Directions: 0=Right, 1=Up, 2=Left, 3=Down
         const squares = [];
         let minX = 0, maxX = 1, minY = 0, maxY = 1;
         squares.push({ x: 0, y: 0, size: 1, dir: 0, val: seq[0] });
@@ -1160,19 +1177,19 @@
           const s = seq[i];
           const dir = i % 4;
           let x = 0, y = 0;
-          if (dir === 1) { // Up
+          if (dir === 1) {
             x = minX;
             y = maxY;
             maxY += s;
-          } else if (dir === 2) { // Left
+          } else if (dir === 2) {
             x = minX - s;
             y = minY;
             minX -= s;
-          } else if (dir === 3) { // Down
+          } else if (dir === 3) {
             x = minX;
             y = minY - s;
             minY -= s;
-          } else { // Right
+          } else {
             x = maxX;
             y = minY;
             maxX += s;
@@ -1185,21 +1202,21 @@
         const pad = 28;
         const scale = Math.min((w - pad * 2) / totalW, (h - pad * 2) / totalH);
         const offsetX = (w - totalW * scale) * 0.5 - minX * scale;
-        const offsetY = (h - totalH * scale) * 0.5 + maxY * scale; // flip Y for math coords
+        const offsetY = (h - totalH * scale) * 0.5 + maxY * scale;
 
         squares.forEach((sq, idx) => {
           const sx = offsetX + sq.x * scale;
           const sy = offsetY - (sq.y + sq.size) * scale;
           const sw = sq.size * scale;
 
-          ctx.fillStyle = idx % 2 === 0 ? 'rgba(74, 112, 168, 0.14)' : 'rgba(18, 29, 51, 0.75)';
-          ctx.strokeStyle = 'rgba(122, 159, 212, 0.5)';
+          ctx.fillStyle = idx % 2 === 0 ? 'rgba(90, 59, 140, 0.25)' : 'rgba(42, 30, 77, 0.72)';
+          ctx.strokeStyle = 'rgba(139, 124, 199, 0.55)';
           ctx.lineWidth = 1.2;
           ctx.fillRect(sx, sy, sw, sw);
           ctx.strokeRect(sx, sy, sw, sw);
 
           if (sw > 22) {
-            ctx.fillStyle = '#94A3B8';
+            ctx.fillStyle = PALETTE.paleLilac;
             ctx.font = `${Math.min(13, Math.max(9, Math.floor(sw * 0.24)))}px "JetBrains Mono", monospace`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -1209,7 +1226,7 @@
           // Quarter-circle Golden Spiral arc
           if (showGoldenSpiral) {
             ctx.save();
-            ctx.strokeStyle = '#93C5FD';
+            ctx.strokeStyle = PALETTE.paleLilac;
             ctx.lineWidth = 2;
             ctx.beginPath();
             if (sq.dir === 0) {
@@ -1263,7 +1280,6 @@
         let norm = 0;
         for (let i = 0; i < N_GRID; i++) {
           const x = i / N_GRID;
-          // Potential barrier centered at x = 0.62
           potV[i] = (x > 0.59 && x < 0.64) ? v0 * 0.45 : 0;
 
           const dx = x - 0.28;
@@ -1288,7 +1304,6 @@
       initSchrodinger();
 
       function stepSchrodinger() {
-        // Explicit staggered leapfrog time evolution (Visscher scheme)
         const dt = 0.16;
         for (let step = 0; step < 6; step++) {
           for (let i = 1; i < N_GRID - 1; i++) {
@@ -1309,7 +1324,7 @@
         const ampScale = h * 2.4;
 
         // Baseline
-        ctx.strokeStyle = '#1E2D4A';
+        ctx.strokeStyle = PALETTE.slateBorder;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, midY);
@@ -1322,12 +1337,12 @@
           const bx1 = 0.59 * w;
           const bx2 = 0.64 * w;
           const bh = Math.min(h * 0.44, v0 * h * 0.34);
-          ctx.fillStyle = 'rgba(148, 163, 184, 0.14)';
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.5)';
+          ctx.fillStyle = 'rgba(139, 124, 199, 0.18)';
+          ctx.strokeStyle = PALETTE.softLavender;
           ctx.fillRect(bx1, midY - bh, bx2 - bx1, bh);
           ctx.strokeRect(bx1, midY - bh, bx2 - bx1, bh);
 
-          ctx.fillStyle = '#94A3B8';
+          ctx.fillStyle = PALETTE.paleLilac;
           ctx.font = '10px "JetBrains Mono", monospace';
           ctx.fillText('V(x)', bx1 + 3, midY - bh - 6);
         }
@@ -1347,11 +1362,11 @@
         }
         ctx.lineTo(w, midY);
         ctx.closePath();
-        ctx.fillStyle = 'rgba(74, 112, 168, 0.28)';
+        ctx.fillStyle = 'rgba(90, 59, 140, 0.38)';
         ctx.fill();
 
         // Real Part Re(psi)
-        ctx.strokeStyle = '#93C5FD';
+        ctx.strokeStyle = PALETTE.paleLilac;
         ctx.lineWidth = 1.8;
         ctx.beginPath();
         for (let i = 0; i < N_GRID; i++) {
@@ -1363,7 +1378,7 @@
         ctx.stroke();
 
         // Legend
-        ctx.fillStyle = '#94A3B8';
+        ctx.fillStyle = PALETTE.softLavender;
         ctx.font = '11px "JetBrains Mono", monospace';
         ctx.fillText('Shaded: |ψ(x,t)|²   Line: Re(ψ)', 14, 22);
 
@@ -1400,8 +1415,8 @@
             const isSelected = t.dataset.eq === eq;
             t.setAttribute('aria-selected', String(isSelected));
             t.className = isSelected
-              ? 'math-tab px-4 py-2.5 rounded-xl font-mono text-xs transition bg-mutedBlue text-white border border-mutedBlueLight'
-              : 'math-tab px-4 py-2.5 rounded-xl font-mono text-xs transition bg-navySurface text-slateSoft border border-navyBorder hover:border-navyBorderLight hover:text-iceText';
+              ? 'math-tab px-4 py-2.5 rounded-xl font-mono text-xs font-medium transition bg-mutedBlueLight text-midnight border border-iceText'
+              : 'math-tab px-4 py-2.5 rounded-xl font-mono text-xs transition bg-navySurface text-iceText/80 border border-navyBorder hover:border-mutedBlueLight hover:text-iceText';
           });
 
           document.querySelectorAll('.eq-controls').forEach((panel) => {
@@ -1419,13 +1434,15 @@
       const orbitCanvas = document.getElementById('orbit-canvas');
       const orbitGmSlider = document.getElementById('orbit-gm');
       const orbitVelSlider = document.getElementById('orbit-vel');
+      const orbitTrailSlider = document.getElementById('orbit-trail');
       const orbitGmVal = document.getElementById('orbit-gm-val');
       const orbitVelVal = document.getElementById('orbit-vel-val');
+      const orbitTrailVal = document.getElementById('orbit-trail-val');
       const orbitTelemetry = document.getElementById('orbit-telemetry');
       const orbitResetBtn = document.getElementById('orbit-reset-btn');
       const orbitCircularBtn = document.getElementById('orbit-circular-btn');
 
-      let sat = { x: 110, y: 0, vx: 0, vy: -2.89, trail: [] };
+      let sat = { x: 105, y: 0, vx: 0, vy: -3.09, trail: [] };
 
       function resetOrbit(useCircular = false) {
         const gm = parseFloat(orbitGmSlider.value);
@@ -1446,6 +1463,9 @@
       orbitVelSlider.addEventListener('input', () => {
         orbitVelVal.textContent = parseFloat(orbitVelSlider.value).toFixed(2);
       });
+      orbitTrailSlider.addEventListener('input', () => {
+        orbitTrailVal.textContent = `${orbitTrailSlider.value} pts`;
+      });
       orbitResetBtn.addEventListener('click', () => resetOrbit(false));
       orbitCircularBtn.addEventListener('click', () => resetOrbit(true));
       resetOrbit(true);
@@ -1455,6 +1475,7 @@
         const cx = w * 0.5;
         const cy = h * 0.5;
         const gm = parseFloat(orbitGmSlider.value);
+        const maxTrail = parseInt(orbitTrailSlider.value, 10);
 
         // Sub-step Velocity-Verlet
         const dt = 0.35;
@@ -1478,7 +1499,7 @@
         }
 
         sat.trail.push({ x: sat.x, y: sat.y });
-        if (sat.trail.length > 180) sat.trail.shift();
+        while (sat.trail.length > maxTrail) sat.trail.shift();
 
         // Auto-reset if satellite escapes far outside frame
         const dist = Math.hypot(sat.x, sat.y);
@@ -1487,7 +1508,7 @@
         }
 
         // Subtle Reference Rings
-        ctx.strokeStyle = 'rgba(30, 45, 74, 0.5)';
+        ctx.strokeStyle = 'rgba(58, 58, 82, 0.55)';
         ctx.lineWidth = 1;
         [55, 105].forEach((rad) => {
           ctx.beginPath();
@@ -1497,7 +1518,7 @@
 
         // Trail
         if (sat.trail.length > 1) {
-          ctx.strokeStyle = 'rgba(122, 159, 212, 0.65)';
+          ctx.strokeStyle = PALETTE.softLavender;
           ctx.lineWidth = 1.6;
           ctx.beginPath();
           sat.trail.forEach((pt, idx) => {
@@ -1510,17 +1531,17 @@
         }
 
         // Central Body
-        const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 22);
-        grad.addColorStop(0, '#DBEAFE');
-        grad.addColorStop(0.4, '#60A5FA');
-        grad.addColorStop(1, 'rgba(96, 165, 250, 0)');
+        const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 24);
+        grad.addColorStop(0, PALETTE.paleLilac);
+        grad.addColorStop(0.45, PALETTE.softLavender);
+        grad.addColorStop(1, 'rgba(90, 59, 140, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 24, 0, Math.PI * 2);
         ctx.fill();
 
         // Orbiting Satellite
-        ctx.fillStyle = '#F1F5F9';
+        ctx.fillStyle = PALETTE.paleLilac;
         ctx.beginPath();
         ctx.arc(cx + sat.x, cy + sat.y, 4.5, 0, Math.PI * 2);
         ctx.fill();
@@ -1554,7 +1575,7 @@
         const amp = h * 0.19;
 
         // Axis
-        ctx.strokeStyle = '#1E2D4A';
+        ctx.strokeStyle = PALETTE.slateBorder;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, midY);
@@ -1562,7 +1583,7 @@
         ctx.stroke();
 
         // Component Wave 1 (subtle)
-        ctx.strokeStyle = 'rgba(100, 116, 139, 0.45)';
+        ctx.strokeStyle = 'rgba(139, 124, 199, 0.45)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         for (let px = 0; px <= w; px += 3) {
@@ -1575,7 +1596,7 @@
         ctx.stroke();
 
         // Resultant Superposition y1 + y2
-        ctx.strokeStyle = '#93C5FD';
+        ctx.strokeStyle = PALETTE.paleLilac;
         ctx.lineWidth = 2.1;
         ctx.beginPath();
         for (let px = 0; px <= w; px += 2) {
