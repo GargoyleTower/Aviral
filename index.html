@@ -153,6 +153,7 @@
       display: block;
       width: 100%;
       height: 100%;
+      touch-action: none;
     }
   </style>
 
@@ -165,19 +166,19 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(42, 30, 77, 0.92); /* #2A1E4D */
-      border: 1px solid #5A3B8C; /* #5A3B8C */
+      background: rgba(42, 30, 77, 0.92);
+      border: 1px solid #5A3B8C;
       border-radius: 999px;
       padding: 6px 14px;
       backdrop-filter: blur(8px);
-      box-shadow: 0 4px 20px rgba(14, 11, 29, 0.55); /* #0E0B1D */
+      box-shadow: 0 4px 20px rgba(14, 11, 29, 0.55);
       font-family: 'JetBrains Mono', monospace;
     }
 
     #music-toggle,
     #track-select {
       background: transparent;
-      color: #C9C2E3; /* #C9C2E3 */
+      color: #C9C2E3;
       border: none;
       font-size: 0.78rem;
       cursor: pointer;
@@ -197,7 +198,7 @@
     #track-select {
       max-width: 180px;
       color: #C9C2E3;
-      border-left: 1px solid #3A3A52; /* #3A3A52 */
+      border-left: 1px solid #3A3A52;
       padding-left: 8px;
     }
 
@@ -230,7 +231,7 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: #8B7CC7; /* #8B7CC7 */
+      background: #8B7CC7;
       cursor: pointer;
       transition: background 0.2s ease;
     }
@@ -436,7 +437,7 @@
             Three Fundamental Equations in Motion
           </h2>
           <p class="text-sm sm:text-base text-iceText/75 max-w-2xl leading-relaxed">
-            Select an equation below and adjust its parameters in real time to observe complex rotation, golden-ratio convergence, and quantum wave-packet evolution.
+            Select an equation below to explore 3D complex rotation, animated golden-ratio convergence, and 3D quantum probability clouds. Drag on 3D views to orbit freely.
           </p>
         </div>
 
@@ -444,7 +445,7 @@
         <div class="flex flex-wrap gap-2.5 mb-6" role="tablist" aria-label="Mathematics Lab Equations">
           <button type="button" data-eq="euler" role="tab" aria-selected="true"
                   class="math-tab px-4 py-2.5 rounded-xl font-mono text-xs font-medium transition bg-mutedBlueLight text-midnight border border-iceText">
-            1. Euler&rsquo;s Identity (e<sup>i&pi;</sup> + 1 = 0)
+            1. 3D Euler&rsquo;s Identity (e<sup>i&pi;</sup> + 1 = 0)
           </button>
           <button type="button" data-eq="fibonacci" role="tab" aria-selected="false"
                   class="math-tab px-4 py-2.5 rounded-xl font-mono text-xs transition bg-navySurface text-iceText/80 border border-navyBorder hover:border-mutedBlueLight hover:text-iceText">
@@ -452,7 +453,7 @@
           </button>
           <button type="button" data-eq="schrodinger" role="tab" aria-selected="false"
                   class="math-tab px-4 py-2.5 rounded-xl font-mono text-xs transition bg-navySurface text-iceText/80 border border-navyBorder hover:border-mutedBlueLight hover:text-iceText">
-            3. Schr&ouml;dinger Equation
+            3. 3D Schr&ouml;dinger Wave
           </button>
         </div>
 
@@ -462,22 +463,25 @@
           <div class="px-6 py-4 bg-midnight/60 border-b border-navyBorder flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span id="math-eq-title" class="font-serif text-lg text-iceText block">
-                Euler&rsquo;s Formula &amp; Identity on the Complex Plane
+                3D Euler&rsquo;s Helix &amp; Complex Plane
               </span>
               <span id="math-eq-formula" class="font-mono text-xs sm:text-sm text-mutedBlueLight">
                 e^(i&theta;) = cos(&theta;) + i&middot;sin(&theta;) &nbsp;|&nbsp; At &theta; = &pi;: e^(i&pi;) + 1 = 0
               </span>
             </div>
             <span id="math-eq-badge" class="self-start sm:self-center px-3 py-1 rounded-full bg-midnight border border-mutedBlueLight/60 font-mono text-[11px] text-iceText/85">
-              Complex Analysis
+              3D Complex Analysis
             </span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12">
             <!-- Canvas Stage -->
             <div class="lg:col-span-8 p-4 sm:p-6 bg-midnight/75 border-b lg:border-b-0 lg:border-r border-navyBorder flex flex-col">
-              <div class="relative w-full h-72 sm:h-96 rounded-xl bg-midnight border border-navyBorder overflow-hidden">
+              <div class="relative w-full h-72 sm:h-96 rounded-xl bg-midnight border border-navyBorder overflow-hidden cursor-grab active:cursor-grabbing">
                 <canvas id="math-canvas"></canvas>
+                <div id="drag-hint" class="absolute top-3 right-3 pointer-events-none px-2.5 py-1 rounded-md bg-navySurface/80 border border-navyBorder font-mono text-[10px] text-mutedBlueLight">
+                  Drag to rotate 3D
+                </div>
               </div>
               <!-- Live Mathematical Telemetry Strip -->
               <div id="math-readout" class="mt-3 px-4 py-2.5 rounded-xl bg-navySurface border border-navyBorder font-mono text-xs text-iceText/85 flex flex-wrap items-center justify-between gap-3">
@@ -488,20 +492,20 @@
 
             <!-- Interactive Controls Panel -->
             <div class="lg:col-span-4 p-6 flex flex-col justify-between space-y-6">
-              <!-- Panel 1: Euler Controls -->
+              <!-- Panel 1: 3D Euler Controls -->
               <div id="controls-euler" class="eq-controls space-y-5">
                 <div>
                   <div class="flex justify-between font-mono text-xs mb-2">
                     <label for="euler-theta" class="text-iceText">Angle &theta; (radians)</label>
                     <span id="euler-theta-val" class="text-mutedBlueLight">3.14 rad</span>
                   </div>
-                  <input type="range" id="euler-theta" min="0" max="6.283185" step="0.01" value="3.14159" />
+                  <input type="range" id="euler-theta" min="0" max="12.56637" step="0.02" value="3.14159" />
                   <div class="flex justify-between font-mono text-[10px] text-mutedBlueLight/80 mt-1">
                     <span>0</span>
-                    <span>&pi;/2</span>
                     <span>&pi;</span>
-                    <span>3&pi;/2</span>
                     <span>2&pi;</span>
+                    <span>3&pi;</span>
+                    <span>4&pi;</span>
                   </div>
                 </div>
 
@@ -510,7 +514,7 @@
                     <label for="euler-radius" class="text-iceText">Modulus R</label>
                     <span id="euler-radius-val" class="text-mutedBlueLight">1.00</span>
                   </div>
-                  <input type="range" id="euler-radius" min="0.4" max="1.4" step="0.05" value="1.0" />
+                  <input type="range" id="euler-radius" min="0.5" max="1.4" step="0.05" value="1.0" />
                 </div>
 
                 <div class="pt-2 flex flex-wrap gap-2">
@@ -520,12 +524,12 @@
                   </button>
                   <button type="button" id="euler-animate-btn"
                           class="px-3.5 py-2 rounded-lg bg-midnight border border-navyBorder text-xs font-mono text-iceText/85 hover:border-mutedBlueLight transition">
-                    Auto-Rotate: Off
+                    Auto-Rotate: On
                   </button>
                 </div>
 
                 <p class="text-xs text-iceText/75 leading-relaxed border-t border-navyBorder pt-4">
-                  When <span class="font-mono text-iceText">R = 1</span> and <span class="font-mono text-iceText">&theta; = &pi;</span>, the unit vector lands at <span class="font-mono text-mutedBlueLight">(-1, 0)</span>, uniting <span class="font-mono text-iceText">e, i, &pi;, 1, 0</span> in a single identity.
+                  Drag the canvas to orbit the 3D helix. Extending angle <span class="font-mono text-iceText">&theta;</span> into the third axis reveals how <span class="font-mono text-iceText">cos(&theta;)</span> and <span class="font-mono text-iceText">i&middot;sin(&theta;)</span> trace a continuous spiral around the unit circle.
                 </p>
               </div>
 
@@ -539,11 +543,14 @@
                   <input type="range" id="fib-terms" min="2" max="13" step="1" value="9" />
                 </div>
 
-                <div class="flex items-center justify-between pt-1">
-                  <span class="font-mono text-xs text-iceText">Golden Spiral Arcs</span>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" id="fib-auto-btn"
+                          class="px-3.5 py-2 rounded-lg bg-mutedBlue border border-mutedBlueLight font-mono text-xs text-iceText hover:bg-mutedBlueLight hover:text-midnight transition">
+                    Auto-Animate: On
+                  </button>
                   <button type="button" id="fib-spiral-toggle"
-                          class="px-3 py-1.5 rounded-lg bg-mutedBlue border border-mutedBlueLight font-mono text-xs text-iceText">
-                    Visible
+                          class="px-3.5 py-2 rounded-lg bg-midnight border border-navyBorder font-mono text-xs text-iceText/85 hover:border-mutedBlueLight transition">
+                    Spiral: Visible
                   </button>
                 </div>
 
@@ -555,45 +562,45 @@
                 </div>
 
                 <p class="text-xs text-iceText/75 leading-relaxed border-t border-navyBorder pt-4">
-                  Each square has side length <span class="font-mono text-iceText">F<sub>k</sub> = F<sub>k-1</sub> + F<sub>k-2</sub></span>. As <span class="font-mono text-iceText">n</span> increases, <span class="font-mono text-mutedBlueLight">F<sub>n</sub> / F<sub>n-1</sub></span> converges to <span class="font-mono text-iceText">&phi; &approx; 1.618034</span>.
+                  Each square smoothly grows with side length <span class="font-mono text-iceText">F<sub>k</sub> = F<sub>k-1</sub> + F<sub>k-2</sub></span>. As <span class="font-mono text-iceText">n</span> climbs, <span class="font-mono text-mutedBlueLight">F<sub>n</sub> / F<sub>n-1</sub></span> converges to <span class="font-mono text-iceText">&phi; &approx; 1.618034</span>.
                 </p>
               </div>
 
-              <!-- Panel 3: Schrödinger Controls -->
+              <!-- Panel 3: 3D Schrödinger Controls -->
               <div id="controls-schrodinger" class="eq-controls hidden space-y-5">
                 <div>
                   <div class="flex justify-between font-mono text-xs mb-2">
-                    <label for="sch-k0" class="text-iceText">Wave Number (k<sub>0</sub>)</label>
-                    <span id="sch-k0-val" class="text-mutedBlueLight">14.0</span>
+                    <label for="sch-mode" class="text-iceText">Quantum Mode (n)</label>
+                    <span id="sch-mode-val" class="text-mutedBlueLight">n = 2</span>
                   </div>
-                  <input type="range" id="sch-k0" min="4" max="24" step="1" value="14" />
+                  <input type="range" id="sch-mode" min="1" max="5" step="1" value="2" />
                 </div>
 
                 <div>
                   <div class="flex justify-between font-mono text-xs mb-2">
-                    <label for="sch-sigma" class="text-iceText">Packet Width (&sigma;)</label>
-                    <span id="sch-sigma-val" class="text-mutedBlueLight">0.08</span>
+                    <label for="sch-speed" class="text-iceText">Evolution Speed</label>
+                    <span id="sch-speed-val" class="text-mutedBlueLight">1.0x</span>
                   </div>
-                  <input type="range" id="sch-sigma" min="0.04" max="0.15" step="0.01" value="0.08" />
+                  <input type="range" id="sch-speed" min="0.2" max="2.5" step="0.1" value="1.0" />
                 </div>
 
                 <div>
                   <div class="flex justify-between font-mono text-xs mb-2">
-                    <label for="sch-barrier" class="text-iceText">Potential Barrier (V<sub>0</sub>)</label>
-                    <span id="sch-barrier-val" class="text-mutedBlueLight">0.45</span>
+                    <label for="sch-density" class="text-iceText">Cloud Resolution</label>
+                    <span id="sch-density-val" class="text-mutedBlueLight">100%</span>
                   </div>
-                  <input type="range" id="sch-barrier" min="0" max="1.2" step="0.05" value="0.45" />
+                  <input type="range" id="sch-density" min="40" max="100" step="10" value="100" />
                 </div>
 
                 <div class="pt-1 flex flex-wrap gap-2">
-                  <button type="button" id="sch-reset-btn"
+                  <button type="button" id="sch-reset-cam"
                           class="px-3.5 py-2 rounded-lg bg-mutedBlue border border-mutedBlueLight text-xs font-mono text-iceText hover:bg-mutedBlueLight hover:text-midnight transition">
-                    Reset Wave Packet
+                    Reset Camera
                   </button>
                 </div>
 
                 <p class="text-xs text-iceText/75 leading-relaxed border-t border-navyBorder pt-4">
-                  Solves the 1D time-dependent Schr&ouml;dinger equation via staggered leapfrog integration, showing probability density <span class="font-mono text-mutedBlueLight">|&psi;(x,t)|&sup2;</span> (shaded) and <span class="font-mono text-iceText">Re(&psi;)</span> scattering off potential <span class="font-mono text-iceText">V(x)</span>.
+                  Interactive 3D visualization of a time-evolving quantum probability density surface <span class="font-mono text-mutedBlueLight">|&psi;(x, y, t)|&sup2;</span>. Drag directly on the canvas to move around it from any angle!
                 </p>
               </div>
             </div>
@@ -1107,8 +1114,65 @@
         return { ctx, w, h };
       }
 
-      // ==================== 2. INTERACTIVE MATHEMATICS LAB ====================
+      // ==================== 3D PROJECTION & CAMERA ORBIT HELPER ====================
       const mathCanvas = document.getElementById('math-canvas');
+      const dragHint = document.getElementById('drag-hint');
+
+      let camYaw = 0.65;
+      let camPitch = 0.42;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function startDrag(x, y) {
+        isDragging = true;
+        lastX = x;
+        lastY = y;
+      }
+      function moveDrag(x, y) {
+        if (!isDragging) return;
+        const dx = x - lastX;
+        const dy = y - lastY;
+        lastX = x;
+        lastY = y;
+        camYaw += dx * 0.008;
+        camPitch = Math.max(-1.45, Math.min(1.45, camPitch + dy * 0.008));
+      }
+      function endDrag() {
+        isDragging = false;
+      }
+
+      mathCanvas.addEventListener('pointerdown', (e) => {
+        startDrag(e.clientX, e.clientY);
+        mathCanvas.setPointerCapture(e.pointerId);
+      });
+      mathCanvas.addEventListener('pointermove', (e) => moveDrag(e.clientX, e.clientY));
+      mathCanvas.addEventListener('pointerup', endDrag);
+      mathCanvas.addEventListener('pointercancel', endDrag);
+
+      function project3D(x, y, z, cx, cy, scale) {
+        // Rotate around Y (yaw)
+        const cosY = Math.cos(camYaw);
+        const sinY = Math.sin(camYaw);
+        const rx = x * cosY - z * sinY;
+        const rz = x * sinY + z * cosY;
+        // Rotate around X (pitch)
+        const cosP = Math.cos(camPitch);
+        const sinP = Math.sin(camPitch);
+        const ry = y * cosP - rz * sinP;
+        const fz = y * sinP + rz * cosP;
+
+        const fov = 4.2;
+        const factor = fov / (fov + fz);
+        return {
+          px: cx + rx * scale * factor,
+          py: cy - ry * scale * factor,
+          depth: fz,
+          factor: factor
+        };
+      }
+
+      // ==================== 2. INTERACTIVE MATHEMATICS LAB ====================
       const mathReadout = document.getElementById('math-readout');
       const mathTitle = document.getElementById('math-eq-title');
       const mathFormula = document.getElementById('math-eq-formula');
@@ -1116,14 +1180,14 @@
 
       let activeEquation = 'euler';
 
-      // --- Equation 1: Euler's Identity State ---
+      // --- Equation 1: 3D Euler's Helix ---
       const eulerThetaSlider = document.getElementById('euler-theta');
       const eulerRadiusSlider = document.getElementById('euler-radius');
       const eulerThetaVal = document.getElementById('euler-theta-val');
       const eulerRadiusVal = document.getElementById('euler-radius-val');
       const eulerSnapPiBtn = document.getElementById('euler-snap-pi');
       const eulerAnimateBtn = document.getElementById('euler-animate-btn');
-      let eulerAutoRotate = false;
+      let eulerAutoRotate = true;
 
       eulerSnapPiBtn.addEventListener('click', () => {
         eulerAutoRotate = false;
@@ -1147,112 +1211,137 @@
       eulerThetaSlider.addEventListener('input', updateEulerUI);
       eulerRadiusSlider.addEventListener('input', updateEulerUI);
 
-      function drawEuler(ctx, w, h) {
+      function drawEuler3D(ctx, w, h) {
         ctx.clearRect(0, 0, w, h);
         const cx = w * 0.5;
         const cy = h * 0.5;
-        const unitScale = Math.min(w, h) * 0.31;
+        const scale = Math.min(w, h) * 0.34;
 
         const theta = parseFloat(eulerThetaSlider.value);
         const r = parseFloat(eulerRadiusSlider.value);
-        const cosT = Math.cos(theta);
-        const sinT = Math.sin(theta);
-        const px = cx + r * cosT * unitScale;
-        const py = cy - r * sinT * unitScale;
 
-        // Subtle Grid
-        ctx.strokeStyle = 'rgba(58, 58, 82, 0.45)';
-        ctx.lineWidth = 1;
-        for (let g = -2; g <= 2; g += 0.5) {
-          const gx = cx + g * unitScale;
-          const gy = cy + g * unitScale;
-          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
-        }
+        // Draw 3D Axes
+        const axes = [
+          { from: [-1.4, 0, 0], to: [1.4, 0, 0], label: 'Re(z)', color: 'rgba(139,124,199,0.5)' },
+          { from: [0, -1.4, 0], to: [0, 1.4, 0], label: 'Im(z)', color: 'rgba(139,124,199,0.5)' },
+          { from: [0, 0, -1.6], to: [0, 0, 1.6], label: 'θ', color: 'rgba(201,194,227,0.45)' }
+        ];
 
-        // Real & Imaginary Axes
-        ctx.strokeStyle = PALETTE.royalPurple;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(w - 20, cy); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(cx, 20); ctx.lineTo(cx, h - 20); ctx.stroke();
+        ctx.font = '11px "JetBrains Mono", monospace';
+        axes.forEach(a => {
+          const p1 = project3D(a.from[0], a.from[1], a.from[2], cx, cy, scale);
+          const p2 = project3D(a.to[0], a.to[1], a.to[2], cx, cy, scale);
+          ctx.strokeStyle = a.color;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(p1.px, p1.py);
+          ctx.lineTo(p2.px, p2.py);
+          ctx.stroke();
+          ctx.fillStyle = PALETTE.softLavender;
+          ctx.fillText(a.label, p2.px + 6, p2.py + 3);
+        });
 
-        // Unit Reference Circle (dashed)
+        // Draw Unit Circle on z = -1.4 plane (front reference)
         ctx.save();
         ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = 'rgba(139, 124, 199, 0.42)';
+        ctx.strokeStyle = 'rgba(139, 124, 199, 0.3)';
         ctx.beginPath();
-        ctx.arc(cx, cy, unitScale, 0, Math.PI * 2);
+        for (let i = 0; i <= 60; i++) {
+          const a = (i / 60) * Math.PI * 2;
+          const p = project3D(Math.cos(a), Math.sin(a), -1.4, cx, cy, scale);
+          if (i === 0) ctx.moveTo(p.px, p.py);
+          else ctx.lineTo(p.px, p.py);
+        }
         ctx.stroke();
         ctx.restore();
 
-        // Active Radius Circle
-        ctx.strokeStyle = 'rgba(201, 194, 227, 0.65)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(cx, cy, r * unitScale, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Angle Sector Fill
-        ctx.fillStyle = 'rgba(90, 59, 140, 0.28)';
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, Math.min(r * unitScale * 0.42, 46), 0, -theta, true);
-        ctx.closePath();
-        ctx.fill();
-
-        // Cosine & Sine Projections
-        ctx.strokeStyle = PALETTE.softLavender;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(px, cy);
-        ctx.lineTo(px, py);
-        ctx.stroke();
-
-        // Complex Vector R * e^(i*theta)
-        ctx.strokeStyle = PALETTE.paleLilac;
+        // Draw Full 3D Helix from 0 to theta
+        const maxT = 12.56637; // 4*pi
+        const steps = 160;
         ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(px, py);
+        for (let i = 0; i <= steps; i++) {
+          const t = (i / steps) * theta;
+          const z = -1.4 + (t / maxT) * 2.8;
+          const p = project3D(r * Math.cos(t), r * Math.sin(t), z, cx, cy, scale);
+          if (i === 0) ctx.moveTo(p.px, p.py);
+          else ctx.lineTo(p.px, p.py);
+        }
+        ctx.strokeStyle = PALETTE.paleLilac;
         ctx.stroke();
 
-        // Point Marker
+        // Current Tip Vector
+        const tipZ = -1.4 + (theta / maxT) * 2.8;
+        const tipX = r * Math.cos(theta);
+        const tipY = r * Math.sin(theta);
+        const originP = project3D(0, 0, tipZ, cx, cy, scale);
+        const tipP = project3D(tipX, tipY, tipZ, cx, cy, scale);
+
+        // Vector from z-axis to tip
+        ctx.strokeStyle = PALETTE.softLavender;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(originP.px, originP.py);
+        ctx.lineTo(tipP.px, tipP.py);
+        ctx.stroke();
+
+        // Projections on current slice
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = 'rgba(201, 194, 227, 0.5)';
+        const projRe = project3D(tipX, 0, tipZ, cx, cy, scale);
+        ctx.beginPath();
+        ctx.moveTo(tipP.px, tipP.py);
+        ctx.lineTo(projRe.px, projRe.py);
+        ctx.stroke();
+        ctx.restore();
+
+        // Glowing Tip Point
         ctx.fillStyle = PALETTE.paleLilac;
         ctx.beginPath();
-        ctx.arc(px, py, 5, 0, Math.PI * 2);
+        ctx.arc(tipP.px, tipP.py, 5.5, 0, Math.PI * 2);
         ctx.fill();
 
-        // Axis Labels
-        ctx.fillStyle = PALETTE.softLavender;
-        ctx.font = '11px "JetBrains Mono", monospace';
-        ctx.fillText('Re(z)', w - 52, cy - 8);
-        ctx.fillText('Im(z)', cx + 8, 28);
-        ctx.fillText('-1', cx - unitScale - 16, cy + 15);
-        ctx.fillText('+1', cx + unitScale + 6, cy + 15);
-        ctx.fillText('+i', cx + 8, cy - unitScale - 6);
-
         // Readout Update
+        const cosT = Math.cos(theta);
+        const sinT = Math.sin(theta);
         const re = (r * cosT).toFixed(4);
         const im = (r * sinT).toFixed(4);
         const deg = ((theta * 180) / Math.PI).toFixed(1);
-        const isIdentity = Math.abs(theta - Math.PI) < 0.02 && Math.abs(r - 1) < 0.02;
+        const isIdentity = Math.abs(theta - Math.PI) < 0.04 && Math.abs(r - 1) < 0.02;
 
         mathReadout.innerHTML = isIdentity
           ? `<span>&theta; = &pi; rad (180.0&deg;), R = 1</span><span class="text-iceText font-medium">e^(i&pi;) + 1 = (-1 + 0i) + 1 = 0</span>`
           : `<span>&theta; = ${theta.toFixed(4)} rad (${deg}&deg;)</span><span class="text-mutedBlueLight">${r === 1 ? '' : r.toFixed(2) + '·'}e^(i&theta;) = ${re} ${sinT >= 0 ? '+' : '-'} ${Math.abs(parseFloat(im)).toFixed(4)}i</span>`;
       }
 
-      // --- Equation 2: Fibonacci Sequence & Golden Spiral ---
+      // --- Equation 2: Auto-Animating Fibonacci Sequence & Golden Spiral ---
       const fibTermsSlider = document.getElementById('fib-terms');
       const fibTermsVal = document.getElementById('fib-terms-val');
       const fibSpiralToggle = document.getElementById('fib-spiral-toggle');
+      const fibAutoBtn = document.getElementById('fib-auto-btn');
       const fibSequenceList = document.getElementById('fib-sequence-list');
       let showGoldenSpiral = true;
+      let fibAutoAnimate = true;
+      let fibAnimProgress = 2; // continuous term count
 
       fibSpiralToggle.addEventListener('click', () => {
         showGoldenSpiral = !showGoldenSpiral;
-        fibSpiralToggle.textContent = showGoldenSpiral ? 'Visible' : 'Hidden';
+        fibSpiralToggle.textContent = showGoldenSpiral ? 'Spiral: Visible' : 'Spiral: Hidden';
+      });
+
+      fibAutoBtn.addEventListener('click', () => {
+        fibAutoAnimate = !fibAutoAnimate;
+        fibAutoBtn.textContent = fibAutoAnimate ? 'Auto-Animate: On' : 'Auto-Animate: Off';
+        if (fibAutoAnimate && fibAnimProgress >= 13) {
+          fibAnimProgress = 2;
+        }
+      });
+
+      fibTermsSlider.addEventListener('input', () => {
+        fibAutoAnimate = false;
+        fibAutoBtn.textContent = 'Auto-Animate: Off';
+        fibAnimProgress = parseFloat(fibTermsSlider.value);
       });
 
       function getFibonacci(n) {
@@ -1265,12 +1354,24 @@
 
       function drawFibonacci(ctx, w, h) {
         ctx.clearRect(0, 0, w, h);
-        const n = parseInt(fibTermsSlider.value, 10);
-        fibTermsVal.textContent = `${n} terms`;
-        const seq = getFibonacci(n);
-        fibSequenceList.textContent = seq.join(', ');
 
-        // Build square bounding boxes in unit coordinates
+        if (fibAutoAnimate) {
+          fibAnimProgress += 0.018;
+          if (fibAnimProgress > 13.4) {
+            fibAnimProgress = 2;
+          }
+          fibTermsSlider.value = Math.min(13, Math.floor(fibAnimProgress));
+        }
+
+        const n = Math.max(2, Math.min(13, Math.ceil(fibAnimProgress)));
+        const frac = fibAnimProgress - Math.floor(fibAnimProgress);
+        const fullCount = Math.floor(fibAnimProgress);
+
+        fibTermsVal.textContent = `${Math.min(13, fullCount)} terms`;
+        const seq = getFibonacci(n);
+        fibSequenceList.textContent = seq.slice(0, Math.min(13, fullCount)).join(', ');
+
+        // Build square bounding boxes
         const squares = [];
         let minX = 0, maxX = 1, minY = 0, maxY = 1;
         squares.push({ x: 0, y: 0, size: 1, dir: 0, val: seq[0] });
@@ -1280,21 +1381,13 @@
           const dir = i % 4;
           let x = 0, y = 0;
           if (dir === 1) {
-            x = minX;
-            y = maxY;
-            maxY += s;
+            x = minX; y = maxY; maxY += s;
           } else if (dir === 2) {
-            x = minX - s;
-            y = minY;
-            minX -= s;
+            x = minX - s; y = minY; minX -= s;
           } else if (dir === 3) {
-            x = minX;
-            y = minY - s;
-            minY -= s;
+            x = minX; y = minY - s; minY -= s;
           } else {
-            x = maxX;
-            y = minY;
-            maxX += s;
+            x = maxX; y = minY; maxX += s;
           }
           squares.push({ x, y, size: s, dir, val: s });
         }
@@ -1307,10 +1400,14 @@
         const offsetY = (h - totalH * scale) * 0.5 + maxY * scale;
 
         squares.forEach((sq, idx) => {
+          const isGrowing = idx === fullCount && fibAutoAnimate;
+          const alpha = isGrowing ? Math.min(1, frac * 1.4) : 1;
           const sx = offsetX + sq.x * scale;
           const sy = offsetY - (sq.y + sq.size) * scale;
           const sw = sq.size * scale;
 
+          ctx.save();
+          ctx.globalAlpha = alpha;
           ctx.fillStyle = idx % 2 === 0 ? 'rgba(90, 59, 140, 0.25)' : 'rgba(42, 30, 77, 0.72)';
           ctx.strokeStyle = 'rgba(139, 124, 199, 0.55)';
           ctx.lineWidth = 1.2;
@@ -1325,186 +1422,120 @@
             ctx.fillText(String(sq.val), sx + sw * 0.5, sy + sw * 0.5);
           }
 
-          // Quarter-circle Golden Spiral arc
           if (showGoldenSpiral) {
-            ctx.save();
             ctx.strokeStyle = PALETTE.paleLilac;
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2.2;
+            const arcSpan = isGrowing ? (Math.PI / 2) * frac : Math.PI / 2;
             ctx.beginPath();
             if (sq.dir === 0) {
-              ctx.arc(sx, sy + sw, sw, -Math.PI / 2, 0);
+              ctx.arc(sx, sy + sw, sw, -Math.PI / 2, -Math.PI / 2 + arcSpan);
             } else if (sq.dir === 1) {
-              ctx.arc(sx, sy, sw, 0, Math.PI / 2);
+              ctx.arc(sx, sy, sw, 0, arcSpan);
             } else if (sq.dir === 2) {
-              ctx.arc(sx + sw, sy, sw, Math.PI / 2, Math.PI);
+              ctx.arc(sx + sw, sy, sw, Math.PI / 2, Math.PI / 2 + arcSpan);
             } else {
-              ctx.arc(sx + sw, sy + sw, sw, Math.PI, Math.PI * 1.5);
+              ctx.arc(sx + sw, sy + sw, sw, Math.PI, Math.PI + arcSpan);
             }
             ctx.stroke();
-            ctx.restore();
           }
+          ctx.restore();
         });
 
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
 
-        const fn = seq[seq.length - 1];
-        const fnPrev = seq[seq.length - 2];
+        const fnIdx = Math.min(seq.length - 1, Math.max(1, fullCount - 1));
+        const fn = seq[fnIdx];
+        const fnPrev = seq[fnIdx - 1];
         const ratio = (fn / fnPrev).toFixed(6);
-        mathReadout.innerHTML = `<span>F<sub>${n}</sub> = ${fn}, F<sub>${n - 1}</sub> = ${fnPrev}</span><span class="text-mutedBlueLight">F<sub>${n}</sub> / F<sub>${n - 1}</sub> = ${ratio} (&phi; &approx; 1.618034)</span>`;
+        mathReadout.innerHTML = `<span>F<sub>${fnIdx + 1}</sub> = ${fn}, F<sub>${fnIdx}</sub> = ${fnPrev}</span><span class="text-mutedBlueLight">F<sub>${fnIdx + 1}</sub> / F<sub>${fnIdx}</sub> = ${ratio} (&phi; &approx; 1.618034)</span>`;
       }
 
-      // --- Equation 3: 1D Time-Dependent Schrödinger Equation ---
-      const schK0Slider = document.getElementById('sch-k0');
-      const schSigmaSlider = document.getElementById('sch-sigma');
-      const schBarrierSlider = document.getElementById('sch-barrier');
-      const schK0Val = document.getElementById('sch-k0-val');
-      const schSigmaVal = document.getElementById('sch-sigma-val');
-      const schBarrierVal = document.getElementById('sch-barrier-val');
-      const schResetBtn = document.getElementById('sch-reset-btn');
-
-      const N_GRID = 240;
-      let psiRe = new Float64Array(N_GRID);
-      let psiIm = new Float64Array(N_GRID);
-      let potV = new Float64Array(N_GRID);
+      // --- Equation 3: 3D Quantum Probability Density Surface ---
+      const schModeSlider = document.getElementById('sch-mode');
+      const schSpeedSlider = document.getElementById('sch-speed');
+      const schDensitySlider = document.getElementById('sch-density');
+      const schModeVal = document.getElementById('sch-mode-val');
+      const schSpeedVal = document.getElementById('sch-speed-val');
+      const schDensityVal = document.getElementById('sch-density-val');
+      const schResetCamBtn = document.getElementById('sch-reset-cam');
       let schTime = 0;
 
-      function initSchrodinger() {
-        const k0 = parseFloat(schK0Slider.value) * 3.2;
-        const sigma = parseFloat(schSigmaSlider.value);
-        const v0 = parseFloat(schBarrierSlider.value);
+      schModeSlider.addEventListener('input', () => schModeVal.textContent = `n = ${schModeSlider.value}`);
+      schSpeedSlider.addEventListener('input', () => schSpeedVal.textContent = `${parseFloat(schSpeedSlider.value).toFixed(1)}x`);
+      schDensitySlider.addEventListener('input', () => schDensityVal.textContent = `${schDensitySlider.value}%`);
+      schResetCamBtn.addEventListener('click', () => {
+        camYaw = 0.65;
+        camPitch = 0.42;
+      });
 
-        schK0Val.textContent = schK0Slider.value;
-        schSigmaVal.textContent = sigma.toFixed(2);
-        schBarrierVal.textContent = v0.toFixed(2);
-        schTime = 0;
-
-        let norm = 0;
-        for (let i = 0; i < N_GRID; i++) {
-          const x = i / N_GRID;
-          potV[i] = (x > 0.59 && x < 0.64) ? v0 * 0.45 : 0;
-
-          const dx = x - 0.28;
-          const env = Math.exp(-(dx * dx) / (2 * sigma * sigma));
-          psiRe[i] = env * Math.cos(k0 * dx);
-          psiIm[i] = env * Math.sin(k0 * dx);
-          norm += psiRe[i] * psiRe[i] + psiIm[i] * psiIm[i];
-        }
-        const invNorm = 1 / Math.sqrt(norm);
-        for (let i = 0; i < N_GRID; i++) {
-          psiRe[i] *= invNorm;
-          psiIm[i] *= invNorm;
-        }
-        psiRe[0] = psiRe[N_GRID - 1] = 0;
-        psiIm[0] = psiIm[N_GRID - 1] = 0;
-      }
-
-      schK0Slider.addEventListener('input', initSchrodinger);
-      schSigmaSlider.addEventListener('input', initSchrodinger);
-      schBarrierSlider.addEventListener('input', initSchrodinger);
-      schResetBtn.addEventListener('click', initSchrodinger);
-      initSchrodinger();
-
-      function stepSchrodinger() {
-        const dt = 0.16;
-        for (let step = 0; step < 6; step++) {
-          for (let i = 1; i < N_GRID - 1; i++) {
-            const lapIm = psiIm[i + 1] - 2 * psiIm[i] + psiIm[i - 1];
-            psiRe[i] += dt * (-0.5 * lapIm + potV[i] * psiIm[i]);
-          }
-          for (let i = 1; i < N_GRID - 1; i++) {
-            const lapRe = psiRe[i + 1] - 2 * psiRe[i] + psiRe[i - 1];
-            psiIm[i] -= dt * (-0.5 * lapRe + potV[i] * psiRe[i]);
-          }
-          schTime += dt;
-        }
-      }
-
-      function drawSchrodinger(ctx, w, h) {
+      function drawSchrodinger3D(ctx, w, h) {
         ctx.clearRect(0, 0, w, h);
-        const midY = h * 0.56;
-        const ampScale = h * 2.4;
+        const cx = w * 0.5;
+        const cy = h * 0.52;
+        const scale = Math.min(w, h) * 0.36;
 
-        // Baseline
-        ctx.strokeStyle = PALETTE.slateBorder;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(0, midY);
-        ctx.lineTo(w, midY);
-        ctx.stroke();
+        const mode = parseInt(schModeSlider.value, 10);
+        const speed = parseFloat(schSpeedSlider.value);
+        const densityPct = parseInt(schDensitySlider.value, 10) / 100;
+        schTime += 0.028 * speed;
 
-        // Draw Potential Barrier V(x)
-        const v0 = parseFloat(schBarrierSlider.value);
-        if (v0 > 0) {
-          const bx1 = 0.59 * w;
-          const bx2 = 0.64 * w;
-          const bh = Math.min(h * 0.44, v0 * h * 0.34);
-          ctx.fillStyle = 'rgba(139, 124, 199, 0.18)';
-          ctx.strokeStyle = PALETTE.softLavender;
-          ctx.fillRect(bx1, midY - bh, bx2 - bx1, bh);
-          ctx.strokeRect(bx1, midY - bh, bx2 - bx1, bh);
+        const gridCount = Math.max(12, Math.floor(24 * densityPct));
+        const points = [];
 
-          ctx.fillStyle = PALETTE.paleLilac;
-          ctx.font = '10px "JetBrains Mono", monospace';
-          ctx.fillText('V(x)', bx1 + 3, midY - bh - 6);
+        for (let ix = 0; ix < gridCount; ix++) {
+          const u = ix / (gridCount - 1); // 0 to 1
+          const x = (u - 0.5) * 2.4;
+          for (let iz = 0; iz < gridCount; iz++) {
+            const v = iz / (gridCount - 1);
+            const z = (v - 0.5) * 2.4;
+
+            // Standing 2D particle-in-a-box / Gaussian-modulated harmonic wave density
+            const env = Math.exp(-(x * x + z * z) * 1.15);
+            const psi1 = Math.sin(mode * Math.PI * u) * Math.sin(mode * Math.PI * v);
+            const phase = Math.cos(schTime * (0.8 + mode * 0.35) + (u + v) * Math.PI);
+            const amp = psi1 * env * phase;
+            const prob = (psi1 * psi1) * env * 1.85;
+            const y = (prob - 0.25) * 1.15 + amp * 0.45;
+
+            const p = project3D(x, y, z, cx, cy, scale);
+            points.push({ px: p.px, py: p.py, depth: p.depth, amp: Math.abs(prob) + Math.abs(amp) * 0.5, factor: p.factor });
+          }
         }
 
-        // Probability Density |psi|^2 filled curve
-        let probLeft = 0;
-        let probRight = 0;
-        ctx.beginPath();
-        ctx.moveTo(0, midY);
-        for (let i = 0; i < N_GRID; i++) {
-          const x = (i / (N_GRID - 1)) * w;
-          const prob = psiRe[i] * psiRe[i] + psiIm[i] * psiIm[i];
-          if (i / N_GRID < 0.615) probLeft += prob;
-          else probRight += prob;
-          const y = midY - prob * ampScale * 3.8;
-          ctx.lineTo(x, y);
-        }
-        ctx.lineTo(w, midY);
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(90, 59, 140, 0.38)';
-        ctx.fill();
+        // Depth sort back-to-front
+        points.sort((a, b) => b.depth - a.depth);
 
-        // Real Part Re(psi)
-        ctx.strokeStyle = PALETTE.paleLilac;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        for (let i = 0; i < N_GRID; i++) {
-          const x = (i / (N_GRID - 1)) * w;
-          const y = midY - psiRe[i] * ampScale;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
+        points.forEach((pt) => {
+          const r = Math.max(1.6, Math.min(4.8, (1.8 + pt.amp * 2.4) * pt.factor));
+          const alpha = Math.max(0.2, Math.min(0.95, 0.32 + pt.amp * 0.58));
+          ctx.fillStyle = pt.amp > 0.55
+            ? `rgba(201, 194, 227, ${alpha})`
+            : `rgba(139, 124, 199, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(pt.px, pt.py, r, 0, Math.PI * 2);
+          ctx.fill();
+        });
 
-        // Legend
-        ctx.fillStyle = PALETTE.softLavender;
-        ctx.font = '11px "JetBrains Mono", monospace';
-        ctx.fillText('Shaded: |ψ(x,t)|²   Line: Re(ψ)', 14, 22);
-
-        const totalP = Math.max(probLeft + probRight, 1e-6);
-        const transPct = ((probRight / totalP) * 100).toFixed(1);
-        mathReadout.innerHTML = `<span>t = ${schTime.toFixed(1)} &hbar;/E<sub>0</sub></span><span class="text-mutedBlueLight">Transmission P(x &gt; barrier) = ${transPct}%</span>`;
+        mathReadout.innerHTML = `<span>Eigenstate Mode n = ${mode} &middot; t = ${schTime.toFixed(1)}</span><span class="text-mutedBlueLight">3D Wave Surface |&psi;(x, y, t)|&sup2; (Drag to orbit)</span>`;
       }
 
       // Equation Tab Switching
       const eqMetadata = {
         euler: {
-          title: "Euler's Formula & Identity on the Complex Plane",
+          title: "3D Euler's Helix & Complex Plane",
           formula: "e^(iθ) = cos(θ) + i·sin(θ)   |   At θ = π: e^(iπ) + 1 = 0",
-          badge: "Complex Analysis",
+          badge: "3D Complex Analysis",
         },
         fibonacci: {
           title: "Fibonacci Sequence & Golden Ratio Convergence",
           formula: "F_n = F_{n-1} + F_{n-2}   |   lim (F_n / F_{n-1}) = φ ≈ 1.618034",
-          badge: "Number Theory",
+          badge: "Auto-Animated",
         },
         schrodinger: {
-          title: "1D Time-Dependent Schrödinger Equation",
-          formula: "iℏ ∂ψ/∂t = -(ℏ²/2m) ∂²ψ/∂x² + V(x)ψ",
-          badge: "Quantum Mechanics",
+          title: "3D Schrödinger Probability Wave",
+          formula: "iℏ ∂ψ/∂t = -(ℏ²/2m) ∇²ψ + V(x,y)ψ",
+          badge: "3D Quantum Mechanics",
         },
       };
 
@@ -1524,6 +1555,10 @@
           document.querySelectorAll('.eq-controls').forEach((panel) => {
             panel.classList.toggle('hidden', panel.id !== `controls-${eq}`);
           });
+
+          if (dragHint) {
+            dragHint.classList.toggle('hidden', eq === 'fibonacci');
+          }
 
           mathTitle.textContent = eqMetadata[eq].title;
           mathFormula.textContent = eqMetadata[eq].formula;
@@ -1579,7 +1614,6 @@
         const gm = parseFloat(orbitGmSlider.value);
         const maxTrail = parseInt(orbitTrailSlider.value, 10);
 
-        // Sub-step Velocity-Verlet
         const dt = 0.35;
         for (let s = 0; s < 3; s++) {
           const r2 = sat.x * sat.x + sat.y * sat.y;
@@ -1603,13 +1637,11 @@
         sat.trail.push({ x: sat.x, y: sat.y });
         while (sat.trail.length > maxTrail) sat.trail.shift();
 
-        // Auto-reset if satellite escapes far outside frame
         const dist = Math.hypot(sat.x, sat.y);
         if (dist > Math.max(w, h) * 0.95) {
           resetOrbit(false);
         }
 
-        // Subtle Reference Rings
         ctx.strokeStyle = 'rgba(58, 58, 82, 0.55)';
         ctx.lineWidth = 1;
         [55, 105].forEach((rad) => {
@@ -1618,7 +1650,6 @@
           ctx.stroke();
         });
 
-        // Trail
         if (sat.trail.length > 1) {
           ctx.strokeStyle = PALETTE.softLavender;
           ctx.lineWidth = 1.6;
@@ -1632,7 +1663,6 @@
           ctx.stroke();
         }
 
-        // Central Body
         const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 24);
         grad.addColorStop(0, PALETTE.paleLilac);
         grad.addColorStop(0.45, PALETTE.softLavender);
@@ -1642,7 +1672,6 @@
         ctx.arc(cx, cy, 24, 0, Math.PI * 2);
         ctx.fill();
 
-        // Orbiting Satellite
         ctx.fillStyle = PALETTE.paleLilac;
         ctx.beginPath();
         ctx.arc(cx + sat.x, cy + sat.y, 4.5, 0, Math.PI * 2);
@@ -1676,7 +1705,6 @@
         const midY = h * 0.5;
         const amp = h * 0.19;
 
-        // Axis
         ctx.strokeStyle = PALETTE.slateBorder;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -1684,7 +1712,6 @@
         ctx.lineTo(w, midY);
         ctx.stroke();
 
-        // Component Wave 1 (subtle)
         ctx.strokeStyle = 'rgba(139, 124, 199, 0.45)';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -1697,7 +1724,6 @@
         }
         ctx.stroke();
 
-        // Resultant Superposition y1 + y2
         ctx.strokeStyle = PALETTE.paleLilac;
         ctx.lineWidth = 2.1;
         ctx.beginPath();
@@ -1733,17 +1759,16 @@
         if (mathSetup) {
           if (activeEquation === 'euler') {
             if (eulerAutoRotate) {
-              let nextT = parseFloat(eulerThetaSlider.value) + 0.015;
-              if (nextT > Math.PI * 2) nextT -= Math.PI * 2;
+              let nextT = parseFloat(eulerThetaSlider.value) + 0.02;
+              if (nextT > 12.56637) nextT = 0;
               eulerThetaSlider.value = nextT.toFixed(4);
               updateEulerUI();
             }
-            drawEuler(mathSetup.ctx, mathSetup.w, mathSetup.h);
+            drawEuler3D(mathSetup.ctx, mathSetup.w, mathSetup.h);
           } else if (activeEquation === 'fibonacci') {
             drawFibonacci(mathSetup.ctx, mathSetup.w, mathSetup.h);
           } else if (activeEquation === 'schrodinger') {
-            stepSchrodinger();
-            drawSchrodinger(mathSetup.ctx, mathSetup.w, mathSetup.h);
+            drawSchrodinger3D(mathSetup.ctx, mathSetup.w, mathSetup.h);
           }
         }
 
