@@ -155,6 +155,108 @@
       height: 100%;
     }
   </style>
+
+  <style id="music-player-styles">
+    #music-widget {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(42, 30, 77, 0.92); /* #2A1E4D */
+      border: 1px solid #5A3B8C; /* #5A3B8C */
+      border-radius: 999px;
+      padding: 6px 14px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(14, 11, 29, 0.55); /* #0E0B1D */
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    #music-toggle,
+    #track-select {
+      background: transparent;
+      color: #C9C2E3; /* #C9C2E3 */
+      border: none;
+      font-size: 0.78rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    #music-toggle {
+      white-space: nowrap;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    #music-toggle:hover {
+      color: #FFFFFF;
+    }
+
+    #track-select {
+      max-width: 180px;
+      color: #C9C2E3;
+      border-left: 1px solid #3A3A52; /* #3A3A52 */
+      padding-left: 8px;
+    }
+
+    #track-select option {
+      background: #0E0B1D;
+      color: #C9C2E3;
+    }
+
+    .volume-control {
+      display: flex;
+      align-items: center;
+      border-left: 1px solid #3A3A52;
+      padding-left: 8px;
+    }
+
+    #volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 65px;
+      height: 4px;
+      background: #3A3A52;
+      border-radius: 4px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    #volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #8B7CC7; /* #8B7CC7 */
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    #volume-slider::-webkit-slider-thumb:hover {
+      background: #C9C2E3;
+    }
+
+    @media (max-width: 600px) {
+      #music-widget {
+        bottom: 16px;
+        right: 12px;
+        left: 12px;
+        justify-content: space-between;
+        padding: 6px 12px;
+      }
+
+      #track-select {
+        max-width: 135px;
+      }
+
+      #volume-slider {
+        width: 50px;
+      }
+    }
+  </style>
 </head>
 <body class="ambient-navy-bg text-iceText curtain-locked selection:bg-mutedBlue/50 selection:text-iceText">
 
@@ -1660,6 +1762,117 @@
         resizeAllCanvases();
         renderLoop();
       };
+    })();
+  </script>
+
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <div id="music-widget" aria-label="Background music player">
+    <button id="music-toggle" type="button" title="Toggle Audio">♪ Sound: Off</button>
+
+    <select id="track-select" aria-label="Choose a track">
+      <option value="assets/cornfield-chase.mp3" data-start="35" data-end="110">Cornfield Chase — Hans Zimmer</option>
+      <option value="assets/day-one.mp3" data-start="60" data-end="155">Day One — Hans Zimmer</option>
+      <option value="assets/s-t-a-y.mp3" data-start="90" data-end="180">S.T.A.Y. — Hans Zimmer</option>
+      <option value="assets/first-step.mp3" data-start="20" data-end="95">First Step — Hans Zimmer</option>
+      <option value="assets/permafrost.mp3" data-start="0" data-end="0">Permafrost — Scott Buckley</option>
+      <option value="assets/final-breath-of-a-star.mp3" data-start="0" data-end="0">Final Breath of a Star — Project Ex</option>
+      <option value="assets/red-lights-adhafera.mp3" data-start="0" data-end="0">Red Lights Adhafera — Eugenio Mininni</option>
+      <option value="assets/feedback-dreams.mp3" data-start="0" data-end="0">Feedback Dreams — Eugenio Mininni</option>
+      <option value="assets/hopeful-ambient.mp3" data-start="0" data-end="0">Hopeful Ambient — Matt Cole</option>
+      <option value="assets/between-the-hours.mp3" data-start="0" data-end="0">Between The Hours — Birds Of Passage</option>
+      <option value="assets/opalescent.mp3" data-start="0" data-end="0">Opalescent — Eugenio Mininni</option>
+      <option value="assets/zanarkand-forest.mp3" data-start="0" data-end="0">Zanarkand Forest — Alejandro Magaña</option>
+    </select>
+
+    <div class="volume-control">
+      <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.3" aria-label="Volume" />
+    </div>
+  </div>
+
+  <script id="music-player-script">
+    (() => {
+      const bgMusic = document.getElementById('bg-music');
+      const musicBtn = document.getElementById('music-toggle');
+      const trackSelect = document.getElementById('track-select');
+      const volumeSlider = document.getElementById('volume-slider');
+
+      let userManuallyPaused = false;
+
+      function getActiveTimestamps() {
+        const opt = trackSelect.options[trackSelect.selectedIndex];
+        const start = parseFloat(opt.dataset.start) || 0;
+        const end = parseFloat(opt.dataset.end) || 0;
+        return { start, end };
+      }
+
+      function loadSelectedTrack() {
+        const { start } = getActiveTimestamps();
+        bgMusic.src = trackSelect.value;
+        bgMusic.addEventListener('loadedmetadata', () => {
+          if (start > 0 && start < bgMusic.duration) {
+            bgMusic.currentTime = start;
+          }
+        }, { once: true });
+      }
+
+      function syncButtonState() {
+        if (bgMusic.volume === 0) {
+          musicBtn.textContent = '♪ Muted';
+        } else {
+          musicBtn.textContent = bgMusic.paused ? '♪ Sound: Off' : '♪ Sound: On';
+        }
+      }
+
+      function tryPlay() {
+        if (userManuallyPaused) return;
+        bgMusic.play().then(() => {
+          syncButtonState();
+          window.removeEventListener('click', tryPlay);
+          window.removeEventListener('touchstart', tryPlay);
+        }).catch(() => {
+          syncButtonState();
+        });
+      }
+
+      bgMusic.volume = parseFloat(volumeSlider.value);
+      loadSelectedTrack();
+
+      bgMusic.addEventListener('timeupdate', () => {
+        const { start, end } = getActiveTimestamps();
+        if (end > 0 && bgMusic.currentTime >= end) {
+          bgMusic.currentTime = start;
+        }
+      });
+
+      window.addEventListener('DOMContentLoaded', tryPlay);
+      window.addEventListener('click', tryPlay, { once: true });
+      window.addEventListener('touchstart', tryPlay, { once: true });
+
+      musicBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (bgMusic.paused) {
+          userManuallyPaused = false;
+          bgMusic.play().catch(() => {});
+        } else {
+          userManuallyPaused = true;
+          bgMusic.pause();
+        }
+        syncButtonState();
+      });
+
+      trackSelect.addEventListener('change', () => {
+        loadSelectedTrack();
+        if (!userManuallyPaused) {
+          bgMusic.play().catch(() => {});
+        }
+        syncButtonState();
+      });
+
+      volumeSlider.addEventListener('input', () => {
+        bgMusic.volume = parseFloat(volumeSlider.value);
+        syncButtonState();
+      });
     })();
   </script>
 </body>
